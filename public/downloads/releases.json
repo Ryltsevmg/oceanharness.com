@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T14:31:42.654Z",
+  "checkedAt": "2026-12-03T14:56:52.211Z",
   "downloads": [
     {
       "platform": "mac",
@@ -14,10 +14,10 @@
       "platform": "win",
       "arch": "x64",
       "format": "EXE",
-      "size": 416726291,
-      "url": "https://github.com/Ryltsevmg/Ocean/releases/download/v1.0.1/ocean-1.0.1-win-x64-unsigned.exe",
-      "releaseUrl": "https://github.com/Ryltsevmg/Ocean/releases/tag/v1.0.1",
-      "publishedAt": "2026-11-25T08:53:36Z"
+      "size": 416978350,
+      "url": "https://github.com/Ryltsevmg/Ocean/releases/download/ocean-v1.1.5/ocean-1.1.5-win-x64-unsigned.exe",
+      "releaseUrl": "https://github.com/Ryltsevmg/Ocean/releases/tag/ocean-v1.1.5",
+      "publishedAt": "2026-12-03T14:28:54Z"
     },
     {
       "platform": "linux",
