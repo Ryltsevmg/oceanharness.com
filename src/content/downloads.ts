@@ -167,7 +167,11 @@ export async function fetchLatestDownloads(
     const next = response.headers.get('link')?.match(/<([^>]+)>;\s*rel="next"/)?.[1];
     if (!next) return downloads;
     const url = new URL(next);
-    if (url.origin !== 'https://api.github.com' || url.pathname !== `/repos/${REPOSITORY}/releases` || url.username || url.password) throw new Error('Unexpected release page');
+    // GitHub's Link header points at the canonical /repositories/<id>/releases path, not /repos/<owner>/<repo>.
+    const owner = REPOSITORY.split('/')[0];
+    const name = REPOSITORY.split('/')[1];
+    const releasesPath = url.pathname !== `/repos/${owner}/${name}/releases` && !/^\/repositories\/\d+\/releases$/u.test(url.pathname);
+    if (url.origin !== 'https://api.github.com' || releasesPath || url.username || url.password) throw new Error('Unexpected release page');
     nextUrl = url.href;
   }
   return [];
