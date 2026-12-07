@@ -3,8 +3,8 @@
  *
  * The counter script itself is not injected here: it is added only when `NEXT_PUBLIC_YM_ID` is set and the locale
  * is Russian or English (site task 4.1). Until that script exists, `window.ym` is missing and these calls do
- * nothing. Goal names are fixed: `plugin_page_view` on load and `download_click` from the download link, both with
- * `{ slug }`.
+ * nothing. Goal names on a plugin page are `plugin_page_view` on load and `download_click` from the download
+ * link, both with `{ slug }`. There is no Pass goal: plugin pages do not link to Ocean Pass.
  */
 
 /** Inline script that reports the two plugin-page goals when the counter is present. */

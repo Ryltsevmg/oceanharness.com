@@ -13,6 +13,7 @@ import { SiteHeader } from './site-header.tsx';
  * @param page the page key, used for the language switch links.
  * @param current the active nav entry; `features` marks the landing page's in-page section.
  * @param className the class of the `main` element, as the published stylesheets select it.
+ * @param pass when false, the footer omits the Ocean Pass link. Plugin pages set this; every other page keeps it.
  */
 export function PageShell({
   locale,
@@ -20,6 +21,7 @@ export function PageShell({
   page,
   current,
   className,
+  pass = true,
   children,
 }: {
   locale: Locale;
@@ -27,6 +29,7 @@ export function PageShell({
   page: PageKey;
   current: Current;
   className?: string;
+  pass?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -44,7 +47,7 @@ export function PageShell({
         <div className="wrap footer-inner">
           <a className="brand" href={localizedPath('home', locale)}>Ocean</a>
           <div className="footer-links">
-            {footerLinks(locale, ui).map(link => (
+            {footerLinks(locale, ui, { pass }).map(link => (
               <a key={link.href} href={link.href}>
                 {link.label}
                 {link.external ? <span aria-hidden="true">↗</span> : null}
