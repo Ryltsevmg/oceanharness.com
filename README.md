@@ -56,13 +56,18 @@ container listens on `PORT`. GitHub Pages can stay up until DNS is pointed at th
 
 ## Pages and content
 
-`start/` explains installation and the first chat, `plugins/` holds the catalog and the two connection guides,
-`privacy/` describes Ocean's data handling and the Browser Control extension has its own policy. The card grid mirrors
-the Ocean market catalogue in `@ocean/ocean-plugin-market`: one card per installable plugin, the market's own card
-excluded.
+`start/` explains installation and the first chat, `plugins/` holds the catalog, the two hand-written guides
+(Browser Control and Computer Use) and templated plugin pages, `privacy/` describes Ocean's data handling and the
+Browser Control extension has its own policy. The card grid mirrors the Ocean market catalogue in
+`@ocean/ocean-plugin-market`: one card per installable plugin, the market's own card excluded.
 
-Adding a plugin means one entry in `src/content/plugins.ts` with `title` and `description` for all nine locales —
-`Record<Locale, string>` makes a missing language a typecheck failure, not a Russian string on a foreign route.
+The twelve cards in `src/content/plugins.ts` keep their published copy. A templated page is one record in
+`src/content/plugin-pages.ts`: slug, untranslated product name, icon, `title` and `description` for all nine locales,
+and a Russian and English body. The card, the route, `hreflang`, JSON-LD and the sitemap entry are derived from that
+record. Stage 1 builds `/plugins/<slug>/` and `/en/plugins/<slug>/` only. Cards in the other seven locales open the
+English page. Do not add `browser-control` or `computer-use` to that list: those routes are custom guides. Body copy
+has to come from the plugin's public documentation. Do not link to a private repository, and do not add facts that
+are not in that documentation or in the card copy. A page that is not in the list stays a 404.
 
 ## Downloads
 
@@ -77,9 +82,11 @@ component is written in Russian and is itself the lookup key, resolved through `
 with no Cyrillic characters (`GitHub`, product names, package names) is not translated.
 
 `tests/copy.test.mjs` fails when a Russian literal has no entry in some locale, when catalogs drift apart, or when a
-placeholder such as `{date}` is lost. `tests/site.test.mjs` checks the built HTML: `<html lang>`, `canonical`, the
-ten `hreflang` entries per page, the sitemap, the language menu, that no internal link points at a missing file, and
-that a translated page contains no Russian text outside the language menu.
+placeholder such as `{date}` is lost. `tests/site.test.mjs` checks the built HTML: `<html lang>`, `canonical`,
+`hreflang` for every locale that page publishes (ten entries on a fully translated page; Russian, English and
+`x-default` on a templated plugin page), the sitemap, the language menu, that no internal link points at a missing
+file, and that a translated page contains no Russian text outside the language menu. `tests/plugin-pages.test.mjs`
+checks the templated pages.
 
 The published URL set is a compatibility contract: `/plugins/browser-control/privacy/` keeps serving English and
 canonicalizes to `/en/plugins/browser-control/privacy/`, while Russian uses

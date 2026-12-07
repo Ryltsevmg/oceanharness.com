@@ -3,15 +3,16 @@ import '../styles/plugins.css';
 import { PluginSymbol } from '../components/icons.tsx';
 import { PageShell } from '../components/page-shell.tsx';
 import { PLUGINS, type Plugin } from '../content/plugins.ts';
-import { localizedPath, type Locale } from '../i18n/locales.ts';
+import { localizedPath, publishedLocale, type Locale } from '../i18n/locales.ts';
 import { messages, type Translate } from '../i18n/messages.ts';
 import { pageMetadata } from '../i18n/metadata.ts';
 
 /**
  * `/plugins/` — the plugin catalog.
  *
- * One compact card per installable plugin of the Ocean market: the symbol and product name on one row, the localized
- * title, one description, and a setup link for the two plugins that have a guide page.
+ * One compact card per installable plugin: the symbol and product name on one row, the localized title, one
+ * description, and a setup link when the plugin has a page. A templated page that is not translated for this locale
+ * opens the English page.
  */
 
 function PluginCard({ plugin, locale, ui }: { plugin: Plugin; locale: Locale; ui: Translate }) {
@@ -24,7 +25,7 @@ function PluginCard({ plugin, locale, ui }: { plugin: Plugin; locale: Locale; ui
       <h2>{plugin.title[locale]}</h2>
       <p>{plugin.description[locale]}</p>
       {plugin.guide ? (
-        <a className="text-link" href={localizedPath(plugin.guide, locale)}>
+        <a className="text-link" href={localizedPath(plugin.guide, publishedLocale(plugin.guide, locale))}>
           {ui('Как подключить')} <span aria-hidden="true">→</span>
         </a>
       ) : null}

@@ -1,5 +1,5 @@
 import type { Translate } from '../i18n/messages.ts';
-import { LOCALES, localizedPath, type Locale, type PageKey } from '../i18n/locales.ts';
+import { localizedPath, pageLocales, type Locale, type PageKey } from '../i18n/locales.ts';
 import type { LanguageLink, NavLink } from './site-header.tsx';
 
 /**
@@ -26,9 +26,9 @@ export function navLinks(locale: Locale, ui: Translate, current: Current): reado
   ];
 }
 
-/** The language menu: the same page in all nine locales. */
+/** The language menu: the same page in every locale that page actually publishes. */
 export function languageLinks(locale: Locale, page: PageKey): readonly LanguageLink[] {
-  return LOCALES.map(code => ({ code, href: localizedPath(page, code) }));
+  return pageLocales(page).map(code => ({ code, href: localizedPath(page, code) }));
 }
 
 /** Header labels, resolved in the page locale. */

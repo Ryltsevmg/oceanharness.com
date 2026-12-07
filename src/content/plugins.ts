@@ -1,5 +1,6 @@
 import type { Locale } from '../i18n/locales.ts';
 import type { PageKey } from '../i18n/locales.ts';
+import { PLUGIN_PAGES } from './plugin-pages.ts';
 
 /**
  * The plugin cards of `/plugins/`, mirroring the Ocean market catalogue in `@ocean/ocean-plugin-market`.
@@ -7,7 +8,8 @@ import type { PageKey } from '../i18n/locales.ts';
  * One entry per installable plugin; the market's own card is left out because it describes the installer rather than
  * a plugin. `product` is the published product name and stays untranslated. `title` and `description` carry every
  * locale, so `tsc` fails when a new plugin or locale is added without copy. `guide` names the setup page when one
- * exists; cards without it link nowhere, matching the pages that have no guide yet.
+ * exists; cards without it link nowhere. Templated pages in `plugin-pages.ts` are appended after the twelve
+ * published cards, which keep the copy they already had.
  */
 
 /** Text available in all nine published locales. */
@@ -25,7 +27,7 @@ export type Plugin = {
   readonly guide?: PageKey;
 };
 
-export const PLUGINS: readonly Plugin[] = [
+const PUBLISHED_PLUGINS: readonly Plugin[] = [
   { id: "browser-control", product: "Browser Control", icon: "globe", guide: "browser-control", title: { ru: "Управление браузером", en: "Browser control", zh: "浏览器控制", ja: "ブラウザの操作", es: "Control del navegador", fr: "Contrôle du navigateur", de: "Browsersteuerung", pt: "Controle do navegador", ko: "브라우저 제어" }, description: { ru: "Ваш Chrome с сохранёнными входами: читайте страницы, заполняйте формы и работайте с вкладками.", en: "Your Chrome, with your saved logins: read pages, fill in forms and work with tabs.", zh: "使用保留登录状态的 Chrome：阅读页面、填写表单、管理标签页。", ja: "ログイン状態を保ったままの Chrome で、ページを読み、フォームに入力し、タブを操作できます。", es: "Tu Chrome con las sesiones iniciadas: lee páginas, rellena formularios y gestiona pestañas.", fr: "Votre Chrome, avec vos connexions enregistrées : lisez des pages, remplissez des formulaires et gérez les onglets.", de: "Ihr Chrome mit gespeicherten Anmeldungen: Seiten lesen, Formulare ausfüllen und Tabs verwalten.", pt: "Seu Chrome com as sessões já iniciadas: leia páginas, preencha formulários e gerencie abas.", ko: "로그인 상태를 유지한 내 Chrome으로 페이지를 읽고, 양식을 작성하고, 탭을 관리하세요." } },
   { id: "computer-use", product: "Computer Use", icon: "cursor", guide: "computer-use", title: { ru: "Управление приложениями", en: "App control", zh: "应用控制", ja: "アプリの操作", es: "Control de aplicaciones", fr: "Contrôle des applications", de: "App-Steuerung", pt: "Controle de aplicativos", ko: "앱 제어" }, description: { ru: "Чтение интерфейса, снимки окон, нажатия, ввод текста и прокрутка в разрешённых приложениях.", en: "Read interfaces, capture windows, click, type and scroll in allowed apps.", zh: "在已授权的应用中读取界面、截取窗口、点击、输入文字和滚动。", ja: "許可したアプリの画面の読み取り、ウィンドウ撮影、クリック、文字入力、スクロール。", es: "Lectura de interfaces, capturas de ventanas, clics, entrada de texto y desplazamiento en las aplicaciones autorizadas.", fr: "Lecture des interfaces, captures de fenêtres, clics, saisie de texte et défilement dans les applications autorisées.", de: "Oberflächen lesen, Fenster aufnehmen, klicken, Text eingeben und in freigegebenen Apps scrollen.", pt: "Leitura da interface, capturas de janelas, cliques, digitação e rolagem nos aplicativos autorizados.", ko: "허용한 앱에서 인터페이스 읽기, 창 캡처, 클릭, 텍스트 입력, 스크롤을 사용할 수 있습니다." } },
   { id: "codex", product: "Codex", icon: "key", title: { ru: "Аккаунты ChatGPT", en: "ChatGPT accounts", zh: "ChatGPT 账号", ja: "ChatGPT アカウント", es: "Cuentas de ChatGPT", fr: "Comptes ChatGPT", de: "ChatGPT-Konten", pt: "Contas do ChatGPT", ko: "ChatGPT 계정" }, description: { ru: "ChatGPT Plan как нативный провайдер: вход по OAuth и каталог моделей вашего аккаунта.", en: "ChatGPT Plan as a native provider: OAuth sign-in and the model catalog of your account.", zh: "将 ChatGPT Plan 作为原生服务商：通过 OAuth 登录，并读取你账号的模型目录。", ja: "ChatGPT Plan をネイティブのプロバイダーとして: OAuth でログインし、アカウントのモデルカタログを読み込みます。", es: "ChatGPT Plan como proveedor nativo: inicio de sesión con OAuth y el catálogo de modelos de tu cuenta.", fr: "ChatGPT Plan comme fournisseur natif : connexion OAuth et catalogue de modèles de votre compte.", de: "ChatGPT Plan als nativer Anbieter: Login über OAuth und der Modellkatalog Ihres Kontos.", pt: "ChatGPT Plan como provedor nativo: login via OAuth e o catálogo de modelos da sua conta.", ko: "ChatGPT Plan을 네이티브 제공업체로 연결하세요. OAuth 로그인과 계정 모델 카탈로그를 제공합니다." } },
@@ -38,4 +40,17 @@ export const PLUGINS: readonly Plugin[] = [
   { id: "developer-tools", product: "Developer tools", icon: "wrench", title: { ru: "Инструменты разработчика", en: "Developer tools", zh: "开发者工具", ja: "開発者ツール", es: "Herramientas de desarrollo", fr: "Outils de développement", de: "Entwicklerwerkzeuge", pt: "Ferramentas de desenvolvimento", ko: "개발자 도구" }, description: { ru: "Инспекторы сессий и Chat-узлов, статистика контекста и стоимости по ходам, CDP-hub за явным переключателем.", en: "Session and Chat-node inspectors, per-turn context and cost statistics, and a CDP hub behind an explicit switch.", zh: "会话与 Chat 节点检查器、逐轮的上下文与费用统计，以及需要手动开启的 CDP hub。", ja: "セッションと Chat ノードのインスペクター、ターンごとのコンテキストとコストの統計、明示的にオンにする CDP ハブ。", es: "Inspectores de sesiones y nodos de Chat, estadísticas de contexto y coste por turno y un hub de CDP tras un interruptor explícito.", fr: "Inspecteurs de sessions et de nœuds Chat, statistiques de contexte et de coût par tour, et un hub CDP derrière un interrupteur explicite.", de: "Inspektoren für Sitzungen und Chat-Knoten, Kontext- und Kostenstatistik pro Turn und ein CDP-Hub hinter einem bewussten Schalter.", pt: "Inspecionadores de sessões e nós do Chat, estatísticas de contexto e custo por turno e um hub de CDP atrás de uma chave explícita.", ko: "세션과 Chat 노드 인스펙터, 턴별 맥락·비용 통계, 명시적으로 켜는 CDP 허브." } },
   { id: "voice-input", product: "Voice input", icon: "mic", title: { ru: "Голосовой ввод", en: "Voice input", zh: "语音输入", ja: "音声入力", es: "Entrada de voz", fr: "Saisie vocale", de: "Spracheingabe", pt: "Entrada por voz", ko: "음성 입력" }, description: { ru: "Диктовка через локальный SenseVoice: аудио остаётся на машине, веса модели скачиваются при первом использовании.", en: "Dictation through a local SenseVoice runtime: audio stays on your machine and the model weights download on first use.", zh: "通过本地 SenseVoice 运行环境听写：音频不离开本机，模型权重在首次使用时下载。", ja: "ローカルの SenseVoice ランタイムによるディクテーション。音声は端末内に留まり、モデルの重みは初回利用時にダウンロードされます。", es: "Dictado mediante un runtime local de SenseVoice: el audio no sale del equipo y los pesos del modelo se descargan al primer uso.", fr: "Dictée via un runtime SenseVoice local : l'audio reste sur votre machine et les poids du modèle se téléchargent à la première utilisation.", de: "Diktat über eine lokale SenseVoice-Runtime: Audio bleibt auf dem Rechner, die Modell-Gewichte laden beim ersten Einsatz herunter.", pt: "Ditado por meio de um runtime local do SenseVoice: o áudio não sai da máquina e os pesos do modelo são baixados no primeiro uso.", ko: "로컬 SenseVoice 런타임으로 받아쓰기하세요. 음성은 기기에 남고 모델 가중치는 첫 사용 때 다운로드됩니다." } },
   { id: "session-titles", product: "Session titles", icon: "type", title: { ru: "Заголовки сессий", en: "Session titles", zh: "会话标题", ja: "セッションタイトル", es: "Títulos de sesiones", fr: "Titres des sessions", de: "Sitzungstitel", pt: "Títulos das sessões", ko: "세션 제목" }, description: { ru: "Имя сессии следует за каждым сообщением, а не только за первым промптом.", en: "A session name follows every message, not only the first prompt.", zh: "会话名称跟随每一条消息，而不只是第一条提示。", ja: "セッション名は最初のメッセージだけでなく、その後のやり取りにも追随します。", es: "El nombre de la sesión sigue a cada mensaje, no solo al primer prompt.", fr: "Le nom de la session suit chaque message, et pas seulement le premier prompt.", de: "Der Sitzungsname folgt jeder Nachricht, nicht nur dem ersten Prompt.", pt: "O nome da sessão acompanha cada mensagem, não apenas o primeiro prompt.", ko: "세션 이름은 첫 프롬프트가 아니라 모든 메시지를 따라갑니다." } },
+];
+
+/** The twelve published cards, then one card per templated plugin page. */
+export const PLUGINS: readonly Plugin[] = [
+  ...PUBLISHED_PLUGINS,
+  ...PLUGIN_PAGES.map(plugin => ({
+    id: plugin.slug,
+    product: plugin.product,
+    icon: plugin.icon,
+    title: plugin.title,
+    description: plugin.description,
+    guide: plugin.slug,
+  })),
 ];

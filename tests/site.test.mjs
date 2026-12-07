@@ -9,7 +9,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { HTML_LANG, LOCALES, PAGES, localizedPath, localizedUrl } from '../src/i18n/locales.ts';
+import { HTML_LANG, PAGES, localizedPath, localizedUrl, pageLocales } from '../src/i18n/locales.ts';
 
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -36,7 +36,7 @@ function languageMenu(html) {
 test('every page is built for every locale plus the legacy English policy', () => {
   assert.ok(existsSync(OUT), 'run `next build` before `node --test tests/`');
   for (const page of PAGES) {
-    for (const locale of LOCALES) assert.ok(existsSync(fileFor(localizedPath(page.key, locale))), `${page.key} ${locale}`);
+    for (const locale of pageLocales(page.key)) assert.ok(existsSync(fileFor(localizedPath(page.key, locale))), `${page.key} ${locale}`);
   }
   assert.ok(existsSync(fileFor('/plugins/browser-control/privacy/')), 'legacy English policy address');
   assert.equal(existsSync(join(OUT, 'CNAME')), true, 'CNAME for the custom domain');
@@ -46,7 +46,7 @@ test('every page is built for every locale plus the legacy English policy', () =
 
 test('each page declares its own language, canonical and description', () => {
   for (const page of PAGES) {
-    for (const locale of LOCALES) {
+    for (const locale of pageLocales(page.key)) {
       const path = localizedPath(page.key, locale);
       const html = read(path);
       assert.equal(attribute(html, /<html lang="([^"]+)"/), HTML_LANG[locale], `lang of ${path}`);
@@ -65,23 +65,25 @@ test('the legacy policy address serves English and canonicalizes to the English 
   assert.equal(attribute(html, /<link rel="canonical" href="([^"]+)"/), 'https://oceanharness.com/en/plugins/browser-control/privacy/');
 });
 
-test('alternates cover all nine locales and point at distinct addresses', () => {
+test('alternates cover the published locales and point at distinct addresses', () => {
   for (const page of PAGES) {
     const html = read(localizedPath(page.key, 'ru'));
     const alternates = [...html.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/g)];
     const map = new Map(alternates.map(([, code, url]) => [code, url]));
-    for (const locale of LOCALES) {
+    const locales = pageLocales(page.key);
+    for (const locale of locales) {
       assert.equal(map.get(HTML_LANG[locale]), localizedUrl(page.key, locale), `${page.key} ${locale} alternate`);
     }
     assert.equal(map.get('x-default'), localizedUrl(page.key, 'ru'), `${page.key} x-default`);
-    // `x-default` repeats the Russian address, so nine URLs back the ten entries.
-    assert.equal(new Set(map.values()).size, 9, `${page.key} alternate URLs are unique`);
+    // `x-default` repeats the Russian address, so the URL count is one less than the link count.
+    assert.equal(map.size, locales.length + 1, `${page.key} alternate count`);
+    assert.equal(new Set(map.values()).size, locales.length, `${page.key} alternate URLs are unique`);
   }
 });
 
 test('translated pages carry no Russian text outside the language menu', () => {
   for (const page of PAGES) {
-    for (const locale of LOCALES.filter(code => code !== 'ru')) {
+    for (const locale of pageLocales(page.key).filter(code => code !== 'ru')) {
       const path = localizedPath(page.key, locale);
       const html = read(path);
       const stripped = html.replace(/<details class="language-picker"[\s\S]*?<\/details>/g, '').replace(/<script[\s\S]*?<\/script>/g, '');
@@ -93,18 +95,19 @@ test('translated pages carry no Russian text outside the language menu', () => {
   }
 });
 
-test('the language menu offers all nine locales of the current page', () => {
+test('the language menu offers every published locale of the current page', () => {
   for (const page of PAGES) {
-    for (const locale of LOCALES) {
+    for (const locale of pageLocales(page.key)) {
       const path = localizedPath(page.key, locale);
       const menu = languageMenu(read(path));
+      const locales = pageLocales(page.key);
       const links = [...menu.matchAll(/<a href="([^"]+)" lang="([^"]+)" hrefLang="([^"]+)"( aria-current="page")?>/g)];
-      assert.equal(links.length, 9, `menu links on ${path}`);
-      assert.deepEqual(links.map(([, , code]) => code), LOCALES.map(code => HTML_LANG[code]), `menu order on ${path}`);
+      assert.equal(links.length, locales.length, `menu links on ${path}`);
+      assert.deepEqual(links.map(([, , code]) => code), locales.map(code => HTML_LANG[code]), `menu order on ${path}`);
       const targets = links.map(([, href]) => href);
-      assert.deepEqual(targets, LOCALES.map(code => localizedPath(page.key, code)), `menu targets on ${path}`);
+      assert.deepEqual(targets, locales.map(code => localizedPath(page.key, code)), `menu targets on ${path}`);
       assert.equal(links.filter(([, , , , current]) => current).length, 1, `one current entry on ${path}`);
-      assert.equal(links.findIndex(([, , , , current]) => current), LOCALES.indexOf(locale), `current is the page locale on ${path}`);
+      assert.equal(links.findIndex(([, , , , current]) => current), locales.indexOf(locale), `current is the page locale on ${path}`);
     }
   }
 });
@@ -121,7 +124,7 @@ test('every internal link and asset resolves to a built file', () => {
   walk(OUT);
   const onDisk = new Set(files.map(path => '/' + path.slice(OUT.length + 1).split('\\').join('/')));
   for (const page of PAGES) {
-    for (const locale of LOCALES) {
+    for (const locale of pageLocales(page.key)) {
       const path = localizedPath(page.key, locale);
       for (const html of [read(path)]) {
         for (const [, href] of html.matchAll(/(?:href|src)="(\/[^"]*?)"/g)) {
@@ -140,7 +143,7 @@ test('the sitemap lists every published address once', () => {
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url.replace('https://oceanharness.com', ''));
   const expected = [];
   for (const page of PAGES) {
-    for (const locale of LOCALES) expected.push(localizedPath(page.key, locale));
+    for (const locale of pageLocales(page.key)) expected.push(localizedPath(page.key, locale));
     if (page.privacyLegacy) expected.push(page.path);
   }
   assert.deepEqual(new Set(urls).size, urls.length, 'sitemap has duplicates');
@@ -152,7 +155,7 @@ test('a translated page never links at the Russian route of another page', () =>
   // so the link check cannot see it: the visitor would silently land on the Russian page.
   const russianRoutes = new Set(PAGES.map(page => localizedPath(page.key, 'ru')));
   for (const page of PAGES) {
-    for (const locale of LOCALES.filter(code => code !== 'ru')) {
+    for (const locale of pageLocales(page.key).filter(code => code !== 'ru')) {
       const path = localizedPath(page.key, locale);
       // The language menu is allowed to reach every locale, Russian included.
       const html = read(path).replace(/<details class="language-picker"[\s\S]*?<\/details>/g, '');
@@ -162,4 +165,22 @@ test('a translated page never links at the Russian route of another page', () =>
       assert.deepEqual(offenders, [], `${path} links to Russian routes: ${offenders.join(' ')}`);
     }
   }
+});
+
+test('favicon files are published and linked from the home page', () => {
+  const ico = readFileSync(join(OUT, 'favicon.ico'));
+  const png = readFileSync(join(OUT, 'apple-touch-icon.png'));
+  const svg = readFileSync(join(OUT, 'icon.svg'), 'utf8');
+  assert.equal(ico.readUInt16LE(0), 0, 'ico reserved');
+  assert.equal(ico.readUInt16LE(2), 1, 'ico type');
+  assert.equal(ico[6], 32, 'favicon width');
+  assert.equal(ico[7], 32, 'favicon height');
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'apple touch png');
+  assert.equal(png.readUInt32BE(16), 180, 'apple touch width');
+  assert.equal(png.readUInt32BE(20), 180, 'apple touch height');
+  assert.match(svg, /<svg\b/);
+  const home = read('/');
+  assert.match(home, /<link rel="icon" href="\/favicon\.ico" sizes="32x32"/);
+  assert.match(home, /<link rel="icon" href="\/icon\.svg" type="image\/svg\+xml"/);
+  assert.match(home, /<link rel="apple-touch-icon" href="\/apple-touch-icon\.png"/);
 });
