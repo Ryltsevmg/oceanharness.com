@@ -66,6 +66,17 @@ test('every Russian literal in the source is translated into all eight locales',
   assert.deepEqual(missing, [], `untranslated literals:\n${missing.join('\n')}`);
 });
 
+test('the twelve published cards keep their ids and guides', async () => {
+  const { PLUGINS } = await import('../src/content/plugins.ts');
+  const ids = ['browser-control', 'computer-use', 'codex', 'super-agent', 'agent-developer-patterns', 'remotion-studio', 'theme-picker', 'forge', 'auto-review', 'developer-tools', 'voice-input', 'session-titles'];
+  assert.deepEqual(PLUGINS.slice(0, ids.length).map(plugin => plugin.id), ids);
+  assert.equal(PLUGINS[0].guide, 'browser-control');
+  assert.equal(PLUGINS[1].guide, 'computer-use');
+  assert.deepEqual(PLUGINS.slice(2, ids.length).map(plugin => plugin.guide ?? null), Array(ids.length - 2).fill(null));
+  assert.equal(PLUGINS.find(plugin => plugin.id === 'codex').title.ru, 'Аккаунты ChatGPT');
+  assert.equal(PLUGINS.find(plugin => plugin.id === 'super-agent').title.ru, 'Доска задач');
+});
+
 test('the plugin catalog is complete and points at real guides', async () => {
   const { PLUGINS } = await import('../src/content/plugins.ts');
   const { PAGES } = await import('../src/i18n/locales.ts');

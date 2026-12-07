@@ -200,6 +200,67 @@
   text-decoration: none;
 }
 
+.plugin-detail .plugin-intro .plugin-symbol {
+  margin-bottom: 28px;
+}
+
+.plugin-detail .guide-panel p + p,
+.plugin-detail .guide-panel p + .plugin-detail-list,
+.plugin-detail .guide-panel .plugin-detail-list + p {
+  margin-top: 14px;
+}
+
+.plugin-detail-list {
+  margin: 0;
+  padding-left: 1.25em;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.plugin-detail-list li + li {
+  margin-top: 10px;
+}
+
+.plugin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+  margin-top: 8px;
+  padding-block: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.plugin-pass {
+  margin-top: 8px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.plugin-pass h2 {
+  font-size: clamp(26px, 3vw, 36px);
+}
+
+.plugin-pass p {
+  max-width: 68ch;
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.plugin-pass code {
+  color: var(--ice);
+  font: 0.92em var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.plugin-pass .button {
+  margin-top: 24px;
+}
+
 .browser-intro .plugin-symbol {
   margin-bottom: 28px;
 }
@@ -362,7 +423,9 @@
     font-size: 12px;
   }
 
-  .plugin-start .button {
+  .plugin-start .button,
+  .plugin-actions .button,
+  .plugin-pass .button {
     width: 100%;
   }
 

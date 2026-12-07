@@ -1,11 +1,14 @@
 import type { Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { DocumentShell } from '../../../src/components/document-shell.tsx';
-import { PREFIXED_LOCALES, type Locale } from '../../../src/i18n/locales.ts';
+import type { Locale } from '../../../src/i18n/locales.ts';
 
-export function generateStaticParams() {
-  return PREFIXED_LOCALES.map(locale => ({ locale }));
-}
+/**
+ * Locale shell for the eight prefixed locales.
+ *
+ * This layout does not export `generateStaticParams`. Each page under it returns its own locales. A layout-level
+ * list would be crossed with every child slug, and the templated plugin pages publish English only.
+ */
 
 /** The browser chrome colour the published pages declare. */
 export const viewport: Viewport = { themeColor: '#0b111c' };
