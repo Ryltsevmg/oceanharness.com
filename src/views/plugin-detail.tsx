@@ -113,12 +113,12 @@ export function PluginDetailPage({ plugin, locale }: { plugin: PluginRecord; loc
         >
           {ui('Скачать Ocean')} <span aria-hidden="true">↓</span>
         </a>
-        <a className="text-link" href={plugin.sourceUrl}>GitHub <span aria-hidden="true">↗</span></a>
+        <a className="text-link" href={plugin.sourceUrl} data-ym-goal="github_click" data-ym-slug={plugin.slug}>GitHub <span aria-hidden="true">↗</span></a>
       </div>
       <section className="plugin-pass" aria-labelledby="ocean-pass-title">
         <h2 id="ocean-pass-title">{ui('Ocean Pass')}</h2>
         <p>{passParagraph(OCEAN_PASS_COPY[locale])}</p>
-        <a className="button primary" href={oceanPassUrl(plugin.slug)}>
+        <a className="button primary" href={oceanPassUrl(plugin.slug)} data-ym-goal="pass_click" data-ym-slug={plugin.slug}>
           {ui('Открыть Ocean Pass')} <span aria-hidden="true">↗</span>
         </a>
       </section>

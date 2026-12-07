@@ -9,7 +9,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { HTML_LANG, PAGES, localizedPath, localizedUrl, pageLocales } from '../src/i18n/locales.ts';
+import { HTML_LANG, LOCALES, PAGES, localizedPath, localizedUrl, pageLocales } from '../src/i18n/locales.ts';
 
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -148,6 +148,101 @@ test('the sitemap lists every published address once', () => {
   }
   assert.deepEqual(new Set(urls).size, urls.length, 'sitemap has duplicates');
   assert.deepEqual(urls.slice().sort(), expected.slice().sort(), 'sitemap coverage');
+});
+
+test('Yandex Metrika is emitted only for Russian and English, and only when the build embedded a counter', () => {
+  const files = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) walk(path);
+      else files.push(path);
+    }
+  };
+  walk(OUT);
+  const hits = [];
+  for (const file of files) {
+    if (!file.endsWith('.html') && !file.endsWith('.js')) continue;
+    const text = readFileSync(file, 'utf8');
+    if (text.includes('mc.yandex.ru')) hits.push(file.slice(OUT.length));
+  }
+  const counted = hits.length > 0;
+  for (const locale of LOCALES) {
+    const path = localizedPath('home', locale);
+    const html = read(path);
+    const expectCounter = counted && (locale === 'ru' || locale === 'en');
+    assert.equal(html.includes('mc.yandex.ru'), expectCounter, `${path} counter`);
+    if (expectCounter) {
+      assert.match(html, /yandex-metrika/);
+      assert.match(html, /https:\/\/mc\.yandex\.ru\/metrika\/tag\.js\?id=\d+/);
+      assert.match(html, /https:\/\/mc\.yandex\.ru\/watch\/\d+/);
+      assert.match(html, /clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false/);
+      assert.equal(html.includes('webvisor:true'), false);
+      assert.match(html, /data-ym-goal/);
+      assert.match(html, /!cfg\.id\|\|typeof window\.ym!=='function'/);
+    }
+  }
+  if (!counted) {
+    const blob = files.filter(file => file.endsWith('.html') || file.endsWith('.js')).map(file => readFileSync(file, 'utf8')).join('\n');
+    assert.equal(blob.includes('mc.yandex.ru'), false);
+  } else {
+    assert.ok(hits.some(file => file === '/index.html' || file.endsWith('/index.html')), 'the counter is in a built page');
+    const dePlugin = join(OUT, 'de/plugins/subagent-codex/index.html');
+    assert.equal(existsSync(dePlugin), false);
+  }
+});
+
+test('privacy pages name the host Railway, and only counted locales name Yandex Metrika', () => {
+  const denied = 'встроенных сторонних счётчиков';
+  for (const locale of LOCALES) {
+    const html = read(localizedPath('privacy', locale));
+    assert.equal(html.includes('GitHub Pages'), false, `${locale} still names GitHub Pages`);
+    assert.match(html, /Railway/, `${locale} names Railway`);
+  }
+  const ru = read('/privacy/');
+  const en = read('/en/privacy/');
+  const de = read('/de/privacy/');
+  assert.equal(ru.includes(denied), false);
+  assert.match(ru, /Яндекс Метрика/);
+  assert.match(ru, /https:\/\/yandex\.ru\/legal\/confidential\//);
+  assert.equal(en.includes('embedded third-party analytics'), false);
+  assert.match(en, /Yandex Metrica/);
+  assert.match(en, /https:\/\/yandex\.com\/legal\/confidential\//);
+  assert.match(de, /keine Registrierungsformulare, Werbetracker oder eingebetteten Analysedienste/);
+  assert.equal(de.includes('Yandex Metrica'), false);
+  assert.equal(de.includes('Яндекс Метрика'), false);
+});
+
+test('download, GitHub, Ocean Pass and first-run links carry the Metrika goals', () => {
+  const home = read('/');
+  assert.match(home, /data-ym-goal="github_click"/);
+  assert.match(home, /data-ym-goal="pass_click"[^>]*href="https:\/\/oceanpass\.ru"|href="https:\/\/oceanpass\.ru"[^>]*data-ym-goal="pass_click"/);
+  assert.match(home, /data-ym-goal="start_click"/);
+  const downloads = read('/downloads/');
+  assert.match(downloads, /data-ym-goal="download_click"/);
+  assert.match(downloads, /data-ym-platform="mac"/);
+  assert.match(downloads, /data-ym-arch="arm64"/);
+  assert.match(downloads, /data-ym-goal="github_click"/);
+  assert.match(downloads, /data-ym-goal="start_click"/);
+  const plugin = read('/plugins/subagent-codex/');
+  assert.match(plugin, /data-ym-goal="github_click"/);
+  assert.match(plugin, /data-ym-goal="pass_click"/);
+  assert.match(plugin, /data-ym-goal="download_click"[^>]*data-ym-slug="subagent-codex"/);
+});
+
+test('robots.txt allows the site and does not declare a Host', () => {
+  const robots = readFileSync(join(OUT, 'robots.txt'), 'utf8');
+  assert.match(robots, /^Allow: \/$/m);
+  assert.match(robots, /^Sitemap: https:\/\/oceanharness\.com\/sitemap\.xml$/m);
+  assert.equal(/^\s*Host:/im.test(robots), false);
+});
+
+test('the sitemap gives every address a lastmod', () => {
+  const xml = readFileSync(join(OUT, 'sitemap.xml'), 'utf8');
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)];
+  const dates = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)];
+  assert.equal(dates.length, urls.length);
+  for (const [, date] of dates) assert.match(date, /^\d{4}-\d{2}-\d{2}/);
 });
 
 test('a translated page never links at the Russian route of another page', () => {

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import '../styles/plugins.css';
 import '../styles/privacy.css';
 import { PageShell } from '../components/page-shell.tsx';
+import { metrikaLocale } from '../components/metrika.ts';
 import { localizedPath, type Locale } from '../i18n/locales.ts';
 import { messages, type Translate } from '../i18n/messages.ts';
 import { pageMetadata } from '../i18n/metadata.ts';
@@ -85,14 +86,21 @@ export function PrivacyPage({ locale }: { locale: Locale }) {
       </section>
       <section aria-labelledby="website-data">
         <h2 id="website-data">{ui('Что делает этот сайт')}</h2>
-        <p>{ui('На сайте нет форм регистрации, рекламных трекеров и встроенных сторонних счётчиков. Шрифты и изображения загружаются с домена Ocean. Страница загрузок обращается к GitHub за списком опубликованных файлов.')}</p>
-        <p>{ui('Сайт размещён на GitHub Pages. При обращении к сайту, GitHub или внешним ссылкам соответствующие сервисы получают обычные данные сетевого запроса. Правила GitHub описаны в')} <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">{ui('его политике конфиденциальности')}</a>.</p>
+        {metrikaLocale(locale) ? (
+          <>
+            <p>{ui('На сайте нет форм регистрации. Шрифты и изображения загружаются с домена Ocean. Страница загрузок обращается к GitHub за списком опубликованных файлов.')}</p>
+            <p>{ui('На страницах на русском и английском при сборке с номером счётчика подключается Яндекс Метрика. Включены карта кликов, учёт переходов по ссылкам и точный показатель отказов. Запись сессий Вебвизора выключена. Сайт отправляет цели download_click (скачивание файла с указанием платформы), github_click (переход на GitHub), pass_click (переход в Ocean Pass), start_click (переход к первому запуску) и plugin_page_view (просмотр страницы плагина). На остальных языках счётчик не подключается. Cookie и срок их хранения задаёт Яндекс; что собирает Метрика, описано в')} <a href={locale === 'en' ? 'https://yandex.com/legal/confidential/' : 'https://yandex.ru/legal/confidential/'}>{ui('политике конфиденциальности Яндекса')}</a>.</p>
+          </>
+        ) : (
+          <p>{ui('На сайте нет форм регистрации, рекламных трекеров и встроенных сторонних счётчиков. Шрифты и изображения загружаются с домена Ocean. Страница загрузок обращается к GitHub за списком опубликованных файлов.')}</p>
+        )}
+        <p>{ui('Сайт размещён на Railway. При обращении к сайту, GitHub или внешним ссылкам соответствующие сервисы получают обычные данные сетевого запроса. Правила GitHub описаны в')} <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">{ui('его политике конфиденциальности')}</a>.</p>
       </section>
       <section className="privacy-contact" aria-labelledby="privacy-contact">
         <h2 id="privacy-contact">{ui('Вопросы о данных')}</h2>
         <p>{ui('Напишите в')} <a href="https://t.me/oceanchatsupportbot">{ui('поддержку Ocean')}</a> {ui('или на')} <a href="mailto:support@oceanharness.com">support@oceanharness.com</a>{ui('. Не прикладывайте API-ключи, пароли и полный журнал чата без необходимости.')}</p>
       </section>
-      <p className="privacy-updated">{ui('Обновлено 17 ноября 2026.')}</p>
+      <p className="privacy-updated">{ui('Обновлено 7 декабря 2026.')}</p>
     </PageShell>
   );
 }

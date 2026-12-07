@@ -1,12 +1,18 @@
 # Analytics goals
 
-Yandex Metrika is not injected by the plugin pages. The counter belongs to the site shell and is added only when the build has `NEXT_PUBLIC_YM_ID` (and, by the analytics plan, only on the Russian and English locales). A build without that variable contains no counter script.
+Yandex Metrika is added by `DocumentShell` through `next/script` with `strategy="afterInteractive"`. The counter number is the build variable `NEXT_PUBLIC_YM_ID` (digits only). On Railway that variable is a build variable, declared as `ARG NEXT_PUBLIC_YM_ID` in the Dockerfile. The script is inserted only for the Russian and English locales. A build without the variable contains no counter and no `mc.yandex.ru` URL.
 
-Plugin pages still call the counter when it is present:
+The loader calls `ym(id, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false })`. Webvisor is off.
+
+Every goal goes through one guard: if the id is missing or `window.ym` is not a function, the call does nothing. The call is `ym(id, 'reachGoal', goal, params)`.
 
 | Goal | When | Params |
 |---|---|---|
-| `plugin_page_view` | the plugin page loads | `{ slug }` |
-| `download_click` | the visitor activates "Download Ocean" | `{ slug }` |
+| `plugin_page_view` | a templated plugin page loads | `{ slug }` |
+| `download_click` | "Download Ocean" on a plugin page | `{ slug }` |
+| `download_click` | a platform file on `/downloads/` | `{ platform, arch }` |
+| `github_click` | a link to the Ocean repository, a release note, or the releases index | `{ slug }` on a plugin page |
+| `pass_click` | a link to oceanpass.ru | `{ slug }` on a plugin page |
+| `start_click` | a link to the first-run guide (footer, home, downloads) | none |
 
-Both calls are `ym(<id>, 'reachGoal', <goal>, { slug })`. If `window.ym` is missing, the call does nothing. The download link also carries `data-ym-goal="download_click"` and `data-ym-slug`.
+A file download is `download_click`, not `github_click`. The attributes are `data-ym-goal` and, when the goal has them, `data-ym-slug`, `data-ym-platform` and `data-ym-arch`.

@@ -177,7 +177,7 @@
   "Нужна ли подписка на модель?": "Preciso de uma assinatura de modelo?",
   "Нужна помощь с подключением?": "Precisa de ajuda para conectar?",
   "Нужно согласовать дату запуска, распределить оставшиеся задачи и решить, кто проверяет результат. Вся команда может выделить полчаса.": "Precisamos combinar a data de lançamento, distribuir as tarefas restantes e decidir quem vai revisar o resultado. Toda a equipe tem meia hora disponível.",
-  "Обновлено 17 ноября 2026.": "Atualizado em 17 de novembro de 2026.",
+  "Обновлено 7 декабря 2026.": "Atualizado em 7 de dezembro de 2026.",
   "обработка запрошенных записей переданных вкладок.": "processar as gravações solicitadas de abas compartilhadas.",
   "обратитесь в поддержку": "fale com o suporte",
   "Опишите задачу": "Descreva a tarefa",
@@ -274,7 +274,7 @@
   "Расширение сохраняет данные сопряжения и настройки в хранилище расширений Chrome. Данные доступа к сервису связи и записи задач Ocean хранятся отдельно. Удаление расширения удаляет его локальное хранилище. При этом журналы чатов Ocean, файлы сервиса связи и уже переданные провайдеру модели копии остаются: ими нужно управлять в соответствующем приложении или сервисе.": "A extensão salva os dados de pareamento e as configurações no armazenamento de extensões do Chrome. Os dados de acesso ao serviço de comunicação e os registros de tarefas do Ocean são armazenados separadamente. Remover a extensão exclui seu armazenamento local. Os registros de chats do Ocean, os arquivos do serviço de comunicação e as cópias já enviadas ao provedor do modelo permanecem; gerencie-os no aplicativo ou serviço correspondente.",
   "Ручной шаг": "Etapa manual",
   "С чего начать после установки?": "Por onde começar após a instalação?",
-  "Сайт размещён на GitHub Pages. При обращении к сайту, GitHub или внешним ссылкам соответствующие сервисы получают обычные данные сетевого запроса. Правила GitHub описаны в": "O site é hospedado no GitHub Pages. Ao acessar o site, o GitHub ou links externos, os serviços correspondentes recebem os dados normais de uma solicitação de rede. As regras do GitHub estão descritas em",
+  "Сайт размещён на Railway. При обращении к сайту, GitHub или внешним ссылкам соответствующие сервисы получают обычные данные сетевого запроса. Правила GitHub описаны в": "O site é hospedado na Railway. Ao acessar o site, o GitHub ou links externos, os serviços correspondentes recebem os dados normais de uma solicitação de rede. As regras do GitHub estão descritas em",
   "Сайты": "Sites",
   "Сверить готовность": "Revisar o andamento",
   "связь всплывающих окон и переходов с вкладками задачи.": "associar janelas pop-up e navegação às abas da tarefa.",
@@ -359,5 +359,8 @@
   "Все плагины уже внутри.": "Cada plugin já incluso.",
   "Ocean — открытое настольное приложение. Подключайте любые модели, управляйте браузером, ставьте плагины в один клик и работайте в одном чате.": "Ocean é um aplicativo de desktop de código aberto. Traga qualquer modelo, controle o navegador, instale plugins em um clique e trabalhe em um só chat.",
   "Ocean — harness для AI-агентов": "Ocean — harness para agentes de IA",
-  "Harness для AI-агентов. Все плагины уже внутри.": "Harness para agentes IA. Cada plugin já incluso."
+  "Harness для AI-агентов. Все плагины уже внутри.": "Harness para agentes IA. Cada plugin já incluso.",
+  "На сайте нет форм регистрации. Шрифты и изображения загружаются с домена Ocean. Страница загрузок обращается к GitHub за списком опубликованных файлов.": "O site não tem formulários de cadastro. Fontes e imagens são carregadas do domínio do Ocean. A página de downloads consulta o GitHub para obter a lista de arquivos publicados.",
+  "На страницах на русском и английском при сборке с номером счётчика подключается Яндекс Метрика. Включены карта кликов, учёт переходов по ссылкам и точный показатель отказов. Запись сессий Вебвизора выключена. Сайт отправляет цели download_click (скачивание файла с указанием платформы), github_click (переход на GitHub), pass_click (переход в Ocean Pass), start_click (переход к первому запуску) и plugin_page_view (просмотр страницы плагина). На остальных языках счётчик не подключается. Cookie и срок их хранения задаёт Яндекс; что собирает Метрика, описано в": "Nas páginas em russo e em inglês, o Yandex Metrica é incluído quando a compilação tem um número de contador. O mapa de cliques, o rastreamento de links e a taxa de rejeição precisa estão ativados. A gravação de sessões (Webvisor) está desativada. O site envia os objetivos download_click (download de um arquivo, com a plataforma), github_click (ida ao GitHub), pass_click (ida ao Ocean Pass), start_click (ida ao guia de primeira execução) e plugin_page_view (abertura de uma página de plugin). Nos outros idiomas o contador não é incluído. O Yandex define os cookies e o prazo de armazenamento; o que o Metrica coleta está descrito em",
+  "политике конфиденциальности Яндекса": "a política de privacidade do Yandex"
 }

@@ -16,8 +16,14 @@ import { LanguageIcon } from './icons.tsx';
  * this component ships no message catalog.
  */
 
-/** One header or footer link. `external` appends the `↗` mark the published markup carries. */
-export type NavLink = { readonly label: string; readonly href: string; readonly current?: boolean; readonly external?: boolean };
+/** One header or footer link. `external` appends the `↗` mark the published markup carries. `goal` is a Metrika goal name. */
+export type NavLink = {
+  readonly label: string;
+  readonly href: string;
+  readonly current?: boolean;
+  readonly external?: boolean;
+  readonly goal?: 'github_click' | 'pass_click' | 'start_click';
+};
 
 export type LanguageLink = { readonly code: Locale; readonly href: string };
 
@@ -137,7 +143,12 @@ export function SiteHeader({
         </button>
         <div className={menuOpen ? 'nav-links is-open' : 'nav-links'} id="site-menu" ref={menuRef} onClick={onMenuClick}>
           {links.map(link => (
-            <a key={`${link.href}${link.label}`} href={link.href} {...(link.current ? { 'aria-current': 'page' as const } : {})}>
+            <a
+              key={`${link.href}${link.label}`}
+              href={link.href}
+              {...(link.current ? { 'aria-current': 'page' as const } : {})}
+              {...(link.goal ? { 'data-ym-goal': link.goal } : {})}
+            >
               {link.label}
               {link.external ? <span aria-hidden="true">↗</span> : null}
             </a>

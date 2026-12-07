@@ -132,12 +132,15 @@ export function DownloadCards({
                 className="button primary download-button"
                 href={asset.url}
                 aria-label={interpolate(labels.aria, { platform: target.title, arch: target.label })}
+                data-ym-goal="download_click"
+                data-ym-platform={target.platform}
+                data-ym-arch={target.arch}
               >
                 {labels.download} <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4" /></svg>
               </a>
             </div>
             <div className="card-footer">
-              <a className="release-notes" href={asset.releaseUrl}>{labels.notes} <span aria-hidden="true">↗</span></a>
+              <a className="release-notes" href={asset.releaseUrl} data-ym-goal="github_click">{labels.notes} <span aria-hidden="true">↗</span></a>
             </div>
           </article>
         ))}
@@ -145,7 +148,7 @@ export function DownloadCards({
           <div className="download-missing">
             <p className="download-missing-targets">{missing.map(target => `${target.title} ${target.label}`).join(' · ')}</p>
             <p className="download-unavailable">{labels.unavailable}</p>
-            <a className="text-link" href={RELEASES_URL}>{labels.allReleases}</a>
+            <a className="text-link" href={RELEASES_URL} data-ym-goal="github_click">{labels.allReleases}</a>
           </div>
         ) : null}
       </section>
@@ -154,7 +157,7 @@ export function DownloadCards({
           <p data-download-status role="status" aria-live="polite" ref={statusRef} tabIndex={-1}>{status}</p>
           <button className="refresh-downloads" data-download-retry type="button" ref={retryRef} hidden={!retryVisible} onClick={() => void refresh()} aria-disabled={busy || undefined}>{retryLabel}</button>
         </div>
-        <a className="downloads-all" href={RELEASES_URL}>{labels.allOnGithub} <span aria-hidden="true">↗</span></a>
+        <a className="downloads-all" href={RELEASES_URL} data-ym-goal="github_click">{labels.allOnGithub} <span aria-hidden="true">↗</span></a>
       </div>
     </>
   );

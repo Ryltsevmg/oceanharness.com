@@ -177,7 +177,7 @@
   "Нужна ли подписка на модель?": "Do I need a model subscription?",
   "Нужна помощь с подключением?": "Need help connecting?",
   "Нужно согласовать дату запуска, распределить оставшиеся задачи и решить, кто проверяет результат. Вся команда может выделить полчаса.": "We need to agree on a launch date, assign the remaining tasks and decide who will review the result. The whole team can spare half an hour.",
-  "Обновлено 17 ноября 2026.": "Updated November 17, 2026.",
+  "Обновлено 7 декабря 2026.": "Updated December 7, 2026.",
   "обработка запрошенных записей переданных вкладок.": "processing requested recordings of handed-over tabs.",
   "обратитесь в поддержку": "contact support",
   "Опишите задачу": "Describe the task",
@@ -274,7 +274,7 @@
   "Расширение сохраняет данные сопряжения и настройки в хранилище расширений Chrome. Данные доступа к сервису связи и записи задач Ocean хранятся отдельно. Удаление расширения удаляет его локальное хранилище. При этом журналы чатов Ocean, файлы сервиса связи и уже переданные провайдеру модели копии остаются: ими нужно управлять в соответствующем приложении или сервисе.": "The extension saves pairing data and settings in Chrome extension storage. Relay service access data and Ocean task records are stored separately. Removing the extension deletes its local storage. Ocean chat logs, relay service files and copies already sent to the model provider remain; manage them in the relevant app or service.",
   "Ручной шаг": "Manual step",
   "С чего начать после установки?": "What should I do after installing?",
-  "Сайт размещён на GitHub Pages. При обращении к сайту, GitHub или внешним ссылкам соответствующие сервисы получают обычные данные сетевого запроса. Правила GitHub описаны в": "The site is hosted on GitHub Pages. When you visit the site, GitHub or external links, the corresponding services receive standard network request data. GitHub's rules are described in",
+  "Сайт размещён на Railway. При обращении к сайту, GitHub или внешним ссылкам соответствующие сервисы получают обычные данные сетевого запроса. Правила GitHub описаны в": "The site is hosted on Railway. When you visit the site, GitHub or external links, the corresponding services receive standard network request data. GitHub's rules are described in",
   "Сайты": "Websites",
   "Сверить готовность": "Check readiness",
   "связь всплывающих окон и переходов с вкладками задачи.": "associating pop-ups and navigation with task tabs.",
@@ -359,5 +359,8 @@
   "Все плагины уже внутри.": "Every plugin built in.",
   "Ocean — открытое настольное приложение. Подключайте любые модели, управляйте браузером, ставьте плагины в один клик и работайте в одном чате.": "Ocean is an open-source desktop app. Bring any model, control the browser, install plugins in one click and work in a single chat.",
   "Ocean — harness для AI-агентов": "Ocean — a harness for AI agents",
-  "Harness для AI-агентов. Все плагины уже внутри.": "A harness for AI agents. Every plugin built in."
+  "Harness для AI-агентов. Все плагины уже внутри.": "A harness for AI agents. Every plugin built in.",
+  "На сайте нет форм регистрации. Шрифты и изображения загружаются с домена Ocean. Страница загрузок обращается к GitHub за списком опубликованных файлов.": "The website has no registration forms. Fonts and images are loaded from the Ocean domain. The downloads page requests the list of published files from GitHub.",
+  "На страницах на русском и английском при сборке с номером счётчика подключается Яндекс Метрика. Включены карта кликов, учёт переходов по ссылкам и точный показатель отказов. Запись сессий Вебвизора выключена. Сайт отправляет цели download_click (скачивание файла с указанием платформы), github_click (переход на GitHub), pass_click (переход в Ocean Pass), start_click (переход к первому запуску) и plugin_page_view (просмотр страницы плагина). На остальных языках счётчик не подключается. Cookie и срок их хранения задаёт Яндекс; что собирает Метрика, описано в": "On the Russian and English pages, Yandex Metrica is added when the build has a counter number. The click map, link tracking and accurate bounce rate are on. Session recording (Webvisor) is off. The site sends the goals download_click (a file download, with the platform), github_click (a click through to GitHub), pass_click (a click through to Ocean Pass), start_click (a click through to the first-run guide) and plugin_page_view (a plugin page view). The counter is not added on the other languages. Yandex sets the cookies and how long they are kept; what Metrica collects is described in",
+  "политике конфиденциальности Яндекса": "the Yandex privacy policy"
 }

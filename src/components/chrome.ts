@@ -22,7 +22,7 @@ export function navLinks(locale: Locale, ui: Translate, current: Current): reado
     start,
     { label: ui('Плагины'), href: localizedPath('plugins', locale), current: current === 'plugins' },
     { label: ui('Скачать'), href: localizedPath('downloads', locale), current: current === 'downloads' },
-    { label: `${ui('GitHub')} `, href: 'https://github.com/Ryltsevmg/Ocean', current: false, external: true },
+    { label: `${ui('GitHub')} `, href: 'https://github.com/Ryltsevmg/Ocean', current: false, external: true, goal: 'github_click' },
   ];
 }
 
@@ -45,11 +45,11 @@ export function headerLabels(ui: Translate) {
 /** Footer links: the internal routes, support, Ocean Pass and source. */
 export function footerLinks(locale: Locale, ui: Translate): readonly NavLink[] {
   return [
-    { label: ui('Первый запуск'), href: localizedPath('start', locale) },
+    { label: ui('Первый запуск'), href: localizedPath('start', locale), goal: 'start_click' },
     { label: ui('Плагины'), href: localizedPath('plugins', locale) },
     { label: ui('Поддержка'), href: 'https://t.me/oceanchatsupportbot' },
     { label: ui('Конфиденциальность'), href: localizedPath('privacy', locale) },
-    { label: ui('Ocean Pass'), href: 'https://oceanpass.ru', external: true },
-    { label: `${ui('GitHub')} `, href: 'https://github.com/Ryltsevmg/Ocean', external: true },
+    { label: ui('Ocean Pass'), href: 'https://oceanpass.ru', external: true, goal: 'pass_click' },
+    { label: `${ui('GitHub')} `, href: 'https://github.com/Ryltsevmg/Ocean', external: true, goal: 'github_click' },
   ];
 }
