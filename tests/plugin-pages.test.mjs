@@ -45,6 +45,26 @@ const SLUGS = [
   'supabase',
   'firebase',
   'convex',
+  'neon',
+  'planetscale',
+  'prisma',
+  'mongodb',
+  'clickhouse',
+  'upstash',
+  'pinecone',
+  'sentry',
+  'grafana',
+  'datadog',
+  'pagerduty',
+  'langfuse',
+  'circleci',
+  'n8n',
+  'postman',
+  'docker',
+  'twilio',
+  'resend',
+  'rea',
+  'ocean-pen',
 ];
 const FORBIDDEN = ['ocean-plugins', 'один клик', 'one click', 'из каталога', 'from the catalog', '+25', 'встроен в Ocean', 'built into Ocean'];
 
@@ -140,12 +160,10 @@ test('each plugin page has one h1, canonical, ru/en hreflang and JSON-LD, and no
       assert.equal(typeof app.sameAs, 'string');
       assert.equal(JSON.stringify(app).includes('aggregateRating'), false);
       assert.equal(JSON.stringify(app).includes('ratingValue'), false);
-      // Next inlines the 404 page inside a script. The published document, which is what a browser shows, must not
-      // link to Ocean Pass or carry the plugin Pass block.
-      const document = html.replace(/<script[\s\S]*?<\/script>/g, '');
-      assert.equal(document.includes('oceanpass.ru'), false, `${path} links to oceanpass.ru`);
-      assert.equal(document.includes('plugin-pass'), false, `${path} has a Pass block`);
-      assert.equal(document.includes('Ocean Pass'), false, `${path} names Ocean Pass`);
+      // The whole file, including the inlined 404 payload, must not mention Ocean Pass.
+      assert.equal(html.includes('oceanpass.ru'), false, `${path} links to oceanpass.ru`);
+      assert.equal(html.includes('plugin-pass'), false, `${path} has a Pass block`);
+      assert.equal(html.includes('Ocean Pass'), false, `${path} names Ocean Pass`);
       assert.equal(html.includes('pass_click'), false, `${path} has a Pass goal`);
       assert.match(html, new RegExp(`data-ym-goal="download_click"[^>]*data-ym-slug="${slug}"`));
       if (locale === 'ru' && (slug === 'subagent-codex' || slug === 'subagent-claude-code')) {

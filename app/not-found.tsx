@@ -11,13 +11,16 @@ export const viewport: Viewport = { themeColor: '#0b111c' };
  * It renders its own document element because the root layout is a fragment: `<html lang>` belongs to the locale,
  * and a missing path has none. Russian is the source language and the `x-default` of every route, so it is what an
  * unknown visitor gets, with links back to the two pages that answer "what is this".
+ *
+ * The footer omits Ocean Pass. Next inlines this document into every page's RSC payload, including `/plugins/<slug>/`,
+ * and a Pass link here would show up in that payload.
  */
 export default function NotFound() {
   const ui = messages('ru');
   return (
     <html lang="ru">
       <body>
-        <PageShell locale="ru" ui={ui} page="home" current={null} className="plugin-page wrap">
+        <PageShell locale="ru" ui={ui} page="home" current={null} pass={false} className="plugin-page wrap">
           <section className="plugin-intro" aria-labelledby="not-found-title">
             <p className="eyebrow">404</p>
             <h1 id="not-found-title">{ui('Страница не найдена')}</h1>
