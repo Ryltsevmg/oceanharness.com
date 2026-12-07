@@ -27,6 +27,24 @@ const SLUGS = [
   'archify',
   'answer-me-with-html',
   'dsh-context',
+  'dsh-vision-toolkit',
+  'modlens',
+  'github',
+  'gitlab',
+  'sourcecraft',
+  'sourcegraph',
+  'vercel',
+  'netlify',
+  'railway',
+  'render',
+  'cloudflare',
+  'digitalocean',
+  'timeweb-cloud',
+  'aws',
+  'azure',
+  'supabase',
+  'firebase',
+  'convex',
 ];
 const FORBIDDEN = ['ocean-plugins', 'один клик', 'one click', 'из каталога', 'from the catalog', '+25', 'встроен в Ocean', 'built into Ocean'];
 
@@ -76,7 +94,7 @@ test('card copy, meta descriptions and bodies stay inside the published facts', 
     const blob = JSON.stringify(plugin);
     for (const phrase of FORBIDDEN) assert.equal(blob.includes(phrase), false, `${plugin.slug} contains ${phrase}`);
   }
-  const source = ['src/content/plugin-pages.ts', 'src/views/plugin-detail.tsx', 'src/content/ocean-pass.ts']
+  const source = ['src/content/plugin-pages.ts', 'src/views/plugin-detail.tsx']
     .map(path => readFileSync(join(ROOT, path), 'utf8')).join('\n');
   assert.equal(source.includes('ocean-plugins'), false);
 });
@@ -95,7 +113,7 @@ test('ru and en plugin pages are built, unknown slugs are not', () => {
   assert.equal(existsSync(fileFor('/plugins/super-agent/')), false);
 });
 
-test('each plugin page has one h1, canonical, ru/en hreflang, JSON-LD and the pass link', () => {
+test('each plugin page has one h1, canonical, ru/en hreflang and JSON-LD, and no Ocean Pass', () => {
   const xml = readFileSync(join(OUT, 'sitemap.xml'), 'utf8');
   for (const slug of SLUGS) {
     for (const [locale, path] of [['ru', `/plugins/${slug}/`], ['en', `/en/plugins/${slug}/`]]) {
@@ -122,8 +140,13 @@ test('each plugin page has one h1, canonical, ru/en hreflang, JSON-LD and the pa
       assert.equal(typeof app.sameAs, 'string');
       assert.equal(JSON.stringify(app).includes('aggregateRating'), false);
       assert.equal(JSON.stringify(app).includes('ratingValue'), false);
-      assert.equal((html.match(/class="plugin-pass"/g) ?? []).length, 1, `${path} pass blocks`);
-      assert.match(html, new RegExp(`href="https://oceanpass\\.ru/\\?utm_source=oceanharness&amp;utm_medium=site&amp;utm_campaign=plugin-${slug}"`));
+      // Next inlines the 404 page inside a script. The published document, which is what a browser shows, must not
+      // link to Ocean Pass or carry the plugin Pass block.
+      const document = html.replace(/<script[\s\S]*?<\/script>/g, '');
+      assert.equal(document.includes('oceanpass.ru'), false, `${path} links to oceanpass.ru`);
+      assert.equal(document.includes('plugin-pass'), false, `${path} has a Pass block`);
+      assert.equal(document.includes('Ocean Pass'), false, `${path} names Ocean Pass`);
+      assert.equal(document.includes('pass_click'), false, `${path} has a Pass goal`);
       assert.match(html, new RegExp(`data-ym-goal="download_click"[^>]*data-ym-slug="${slug}"`));
       if (locale === 'ru' && (slug === 'subagent-codex' || slug === 'subagent-claude-code')) {
         const steps = html.indexOf('Официальная запись');
@@ -143,6 +166,11 @@ test('each plugin page has one h1, canonical, ru/en hreflang, JSON-LD and the pa
     assert.match(xml, new RegExp(`<loc>https://oceanharness.com/en/plugins/${slug}/</loc>`));
     assert.equal(xml.includes(`https://oceanharness.com/de/plugins/${slug}/`), false);
   }
+});
+
+test('the home page keeps its Ocean Pass link', () => {
+  assert.match(read('/'), /https:\/\/oceanpass\.ru/);
+  assert.match(read('/en/'), /https:\/\/oceanpass\.ru/);
 });
 
 test('catalog cards in other locales open the English plugin page', () => {

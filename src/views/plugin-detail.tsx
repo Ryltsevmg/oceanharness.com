@@ -5,7 +5,6 @@ import '../styles/start.css';
 import { pluginMetricsScript } from '../components/plugin-metrics.ts';
 import { PluginSymbol } from '../components/icons.tsx';
 import { PageShell } from '../components/page-shell.tsx';
-import { OCEAN_PASS_BASE_URL, OCEAN_PASS_COPY, oceanPassUrl } from '../content/ocean-pass.ts';
 import { PLUGIN_PAGES } from '../content/plugin-pages.ts';
 import { localizedPath, localizedUrl } from '../i18n/locales.ts';
 import { messages } from '../i18n/messages.ts';
@@ -18,21 +17,13 @@ type PluginLocale = 'ru' | 'en';
  * `/plugins/<slug>/` for a templated plugin.
  *
  * Russian and English only. The page is one h1, the product name, the card description, the body from the public
- * package notes, links back to the catalog, to the download and to the public source, then a single Ocean Pass block.
- * Browser Control and Computer Use do not use this view.
+ * package notes, and links back to the catalog, to the download and to the public source. It does not carry an
+ * Ocean Pass block or an oceanpass.ru link. Browser Control and Computer Use do not use this view.
  */
 
 function jsonLd(data: unknown): ReactNode {
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
-}
-
-function passParagraph(text: string): ReactNode {
-  const parts = text.split(OCEAN_PASS_BASE_URL);
-  if (parts.length === 1) return text;
-  return parts.flatMap((part, index) => index === 0
-    ? [part]
-    : [<code key={index}>{OCEAN_PASS_BASE_URL}</code>, part]);
 }
 
 /**
@@ -79,7 +70,7 @@ export function PluginDetailPage({ plugin, locale }: { plugin: PluginRecord; loc
     sameAs: plugin.sourceUrl,
   };
   return (
-    <PageShell locale={locale} ui={ui} page={plugin.slug} current="plugins" className="plugin-page guide-page plugin-detail wrap">
+    <PageShell locale={locale} ui={ui} page={plugin.slug} current="plugins" pass={false} className="plugin-page guide-page plugin-detail wrap">
       <a className="plugin-back" href={localizedPath('plugins', locale)}>
         <span aria-hidden="true">←</span> {ui('Все плагины')}
       </a>
@@ -115,13 +106,6 @@ export function PluginDetailPage({ plugin, locale }: { plugin: PluginRecord; loc
         </a>
         <a className="text-link" href={plugin.sourceUrl} data-ym-goal="github_click" data-ym-slug={plugin.slug}>GitHub <span aria-hidden="true">↗</span></a>
       </div>
-      <section className="plugin-pass" aria-labelledby="ocean-pass-title">
-        <h2 id="ocean-pass-title">{ui('Ocean Pass')}</h2>
-        <p>{passParagraph(OCEAN_PASS_COPY[locale])}</p>
-        <a className="button primary" href={oceanPassUrl(plugin.slug)} data-ym-goal="pass_click" data-ym-slug={plugin.slug}>
-          {ui('Открыть Ocean Pass')} <span aria-hidden="true">↗</span>
-        </a>
-      </section>
       {jsonLd(breadcrumb)}
       {jsonLd(application)}
       <script dangerouslySetInnerHTML={{ __html: pluginMetricsScript(plugin.slug) }} />

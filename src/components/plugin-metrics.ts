@@ -7,7 +7,7 @@ import { metrikaCounterId, metrikaGoalGuard } from './metrika.ts';
  * is set and the locale is Russian or English. This script reports `plugin_page_view` with `{ slug }` through the
  * same guard as every other goal: no id, or `window.ym` not loaded yet, and the call is skipped. It waits briefly
  * for the counter stub, because that stub is inserted after hydration. Clicks are not listened for here; the shell
- * sends `data-ym-goal` once, so a plugin-page click is not counted twice.
+ * sends `data-ym-goal` once. There is no Pass goal: plugin pages do not link to Ocean Pass.
  */
 
 /** Inline script that reports `plugin_page_view` when the counter is present. */

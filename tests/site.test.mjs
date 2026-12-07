@@ -197,7 +197,8 @@ test('privacy pages name the host Railway, and only counted locales name Yandex 
   for (const locale of LOCALES) {
     const html = read(localizedPath('privacy', locale));
     assert.equal(html.includes('GitHub Pages'), false, `${locale} still names GitHub Pages`);
-    assert.match(html, /Railway/, `${locale} names Railway`);
+    assert.match(html, /https:\/\/railway\.com\/legal\/privacy/, `${locale} links to the Railway privacy policy`);
+    assert.equal(html.includes('docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement'), false, `${locale} still points the host paragraph at GitHub`);
   }
   const ru = read('/privacy/');
   const en = read('/en/privacy/');
@@ -225,9 +226,11 @@ test('download, GitHub, Ocean Pass and first-run links carry the Metrika goals',
   assert.match(downloads, /data-ym-goal="github_click"/);
   assert.match(downloads, /data-ym-goal="start_click"/);
   const plugin = read('/plugins/subagent-codex/');
-  assert.match(plugin, /data-ym-goal="github_click"/);
-  assert.match(plugin, /data-ym-goal="pass_click"/);
-  assert.match(plugin, /data-ym-goal="download_click"[^>]*data-ym-slug="subagent-codex"/);
+  const pluginDocument = plugin.replace(/<script[\s\S]*?<\/script>/g, '');
+  assert.match(pluginDocument, /data-ym-goal="github_click"/);
+  assert.equal(pluginDocument.includes('pass_click'), false, 'plugin pages do not send pass_click');
+  assert.equal(pluginDocument.includes('oceanpass.ru'), false, 'plugin pages do not link to Ocean Pass');
+  assert.match(pluginDocument, /data-ym-goal="download_click"[^>]*data-ym-slug="subagent-codex"/);
 });
 
 test('robots.txt allows the site and does not declare a Host', () => {

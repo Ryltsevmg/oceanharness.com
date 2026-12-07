@@ -232,35 +232,6 @@
   border-top: 1px solid var(--line);
 }
 
-.plugin-pass {
-  margin-top: 8px;
-  padding: 32px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--panel);
-}
-
-.plugin-pass h2 {
-  font-size: clamp(26px, 3vw, 36px);
-}
-
-.plugin-pass p {
-  max-width: 68ch;
-  margin-top: 16px;
-  font-size: 16px;
-  line-height: 1.65;
-}
-
-.plugin-pass code {
-  color: var(--ice);
-  font: 0.92em var(--font-mono);
-  overflow-wrap: anywhere;
-}
-
-.plugin-pass .button {
-  margin-top: 24px;
-}
-
 .browser-intro .plugin-symbol {
   margin-bottom: 28px;
 }
@@ -424,8 +395,7 @@
   }
 
   .plugin-start .button,
-  .plugin-actions .button,
-  .plugin-pass .button {
+  .plugin-actions .button {
     width: 100%;
   }
 

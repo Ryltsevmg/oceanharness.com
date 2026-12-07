@@ -101,6 +101,7 @@ test('goal names are fixed in docs and on the links that send them', () => {
   assert.equal(footer.find(link => link.href === 'https://github.com/Ryltsevmg/Ocean').goal, 'github_click');
   assert.equal(footer.find(link => link.href === 'https://oceanpass.ru').goal, 'pass_click');
   assert.equal(footer.find(link => link.href === '/start/').goal, 'start_click');
+  assert.equal(footerLinks('ru', ui, { pass: false }).some(link => link.href === 'https://oceanpass.ru'), false);
   assert.equal(metrikaLocale('ru'), true);
   assert.equal(metrikaLocale('en'), true);
   assert.equal(metrikaLocale('de'), false);
@@ -117,10 +118,13 @@ test('the image declares the counter id as a build argument and does not bake on
 test('Russian and English privacy name Metrika and Railway, and the other locales keep the no-counter sentence', () => {
   const source = readFileSync(join(ROOT, 'src/views/privacy.tsx'), 'utf8');
   assert.match(source, /Яндекс Метрика/);
-  assert.match(source, /Сайт размещён на Railway/);
+  assert.match(source, /Сайт размещён на Railway\. При обращении к сайту Railway получает обычные данные сетевого запроса/);
+  assert.match(source, /https:\/\/railway\.com\/legal\/privacy/);
+  assert.match(source, /При переходе на GitHub и другие внешние ссылки/);
   assert.match(source, /https:\/\/yandex\.ru\/legal\/confidential\//);
   assert.match(source, /https:\/\/yandex\.com\/legal\/confidential\//);
   assert.equal(source.includes('Сайт размещён на GitHub Pages'), false);
+  assert.equal(source.includes('Правила GitHub описаны'), false);
   assert.match(source, /metrikaLocale\(locale\)/);
   assert.match(source, /встроенных сторонних счётчиков/);
 });

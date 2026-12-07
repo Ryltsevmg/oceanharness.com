@@ -12,7 +12,7 @@ Every goal goes through one guard: if the id is missing or `window.ym` is not a 
 | `download_click` | "Download Ocean" on a plugin page | `{ slug }` |
 | `download_click` | a platform file on `/downloads/` | `{ platform, arch }` |
 | `github_click` | a link to the Ocean repository, a release note, or the releases index | `{ slug }` on a plugin page |
-| `pass_click` | a link to oceanpass.ru | `{ slug }` on a plugin page |
+| `pass_click` | the Ocean Pass link on the home page and in the footer of pages that keep it | none |
 | `start_click` | a link to the first-run guide (footer, home, downloads) | none |
 
 A file download is `download_click`, not `github_click`. The attributes are `data-ym-goal` and, when the goal has them, `data-ym-slug`, `data-ym-platform` and `data-ym-arch`.

@@ -87,7 +87,6 @@
   "Доступ ко всем сайтам:": "Zugriff auf alle Websites:",
   "Доступны чтение интерфейса, снимки окон и управление. Приложения, запущенные от администратора, могут отказать в доступе.": "Das Lesen von Oberflächen, Fensteraufnahmen und Steuerung sind verfügbar. Als Administrator gestartete Apps können den Zugriff verweigern.",
   "Доступны чтение элементов интерфейса и действия, которые предоставляет само приложение. Снимки экрана, обычный ввод мышью и клавиатурой, запуск приложений не поддерживаются.": "Unterstützt werden das Lesen von Oberflächenelementen und Aktionen, die die App selbst bereitstellt. Bildschirmaufnahmen, normale Maus- und Tastatureingaben sowie das Starten von Apps werden nicht unterstützt.",
-  "его политике конфиденциальности": "der Datenschutzerklärung von GitHub",
   "Если вы используете собственную конфигурацию": "Bei einer eigenen Konfiguration",
   "Если карточки нет в списке, плагин ещё не установлен.": "Wenn die Karte nicht aufgelistet ist, ist das Plugin noch nicht installiert.",
   "Если нативный компонент недоступен,": "Falls die native Komponente nicht verfügbar ist,",
@@ -274,7 +273,7 @@
   "Расширение сохраняет данные сопряжения и настройки в хранилище расширений Chrome. Данные доступа к сервису связи и записи задач Ocean хранятся отдельно. Удаление расширения удаляет его локальное хранилище. При этом журналы чатов Ocean, файлы сервиса связи и уже переданные провайдеру модели копии остаются: ими нужно управлять в соответствующем приложении или сервисе.": "Die Erweiterung speichert Kopplungsdaten und Einstellungen im Erweiterungsspeicher von Chrome. Zugangsdaten zum Relay-Dienst und Ocean-Aufgabenaufzeichnungen werden separat gespeichert. Durch Entfernen der Erweiterung wird deren lokaler Speicher gelöscht. Ocean-Chatprotokolle, Dateien des Relay-Dienstes und bereits an den Modellanbieter gesendete Kopien bleiben erhalten und müssen in der jeweiligen App oder beim jeweiligen Dienst verwaltet werden.",
   "Ручной шаг": "Manueller Schritt",
   "С чего начать после установки?": "Wie beginne ich nach der Installation?",
-  "Сайт размещён на Railway. При обращении к сайту, GitHub или внешним ссылкам соответствующие сервисы получают обычные данные сетевого запроса. Правила GitHub описаны в": "Die Website wird auf Railway gehostet. Beim Aufruf der Website, von GitHub oder externen Links erhalten die jeweiligen Dienste übliche Netzwerkanfragedaten. Die Regeln von GitHub stehen in",
+  "Сайт размещён на Railway. При обращении к сайту Railway получает обычные данные сетевого запроса; его правила описаны в": "Die Website wird auf Railway gehostet. Beim Aufruf der Website erhält Railway die üblichen Daten der Netzwerkanfrage; die Regeln von Railway stehen in",
   "Сайты": "Websites",
   "Сверить готовность": "Stand abgleichen",
   "связь всплывающих окон и переходов с вкладками задачи.": "Zuordnen von Pop-ups und Navigation zu Aufgaben-Tabs.",
@@ -362,5 +361,7 @@
   "Harness для AI-агентов. Все плагины уже внутри.": "Harness für KI-Agenten. Alle Plugins schon dabei.",
   "На сайте нет форм регистрации. Шрифты и изображения загружаются с домена Ocean. Страница загрузок обращается к GitHub за списком опубликованных файлов.": "Die Website enthält keine Registrierungsformulare. Schriftarten und Bilder werden von der Ocean-Domain geladen. Die Downloadseite ruft die Liste veröffentlichter Dateien bei GitHub ab.",
   "На страницах на русском и английском при сборке с номером счётчика подключается Яндекс Метрика. Включены карта кликов, учёт переходов по ссылкам и точный показатель отказов. Запись сессий Вебвизора выключена. Сайт отправляет цели download_click (скачивание файла с указанием платформы), github_click (переход на GitHub), pass_click (переход в Ocean Pass), start_click (переход к первому запуску) и plugin_page_view (просмотр страницы плагина). На остальных языках счётчик не подключается. Cookie и срок их хранения задаёт Яндекс; что собирает Метрика, описано в": "Auf den russischen und englischen Seiten wird Yandex Metrica eingebunden, wenn der Build eine Zählernummer hat. Klickkarte, Linkverfolgung und genaue Absprungrate sind eingeschaltet. Die Sitzungsaufzeichnung (Webvisor) ist aus. Die Website sendet die Ziele download_click (Dateidownload mit Plattform), github_click (Wechsel zu GitHub), pass_click (Wechsel zu Ocean Pass), start_click (Wechsel zur Erstanleitung) und plugin_page_view (Aufruf einer Plugin-Seite). Auf den anderen Sprachen wird der Zähler nicht eingebunden. Cookies und ihre Speicherdauer legt Yandex fest; was Metrica erhebt, steht in",
-  "политике конфиденциальности Яндекса": "der Datenschutzerklärung von Yandex"
+  "политике конфиденциальности Яндекса": "der Datenschutzerklärung von Yandex",
+  "политике конфиденциальности Railway": "der Datenschutzerklärung von Railway",
+  "При переходе на GitHub и другие внешние ссылки данные запроса получают эти сервисы по своим правилам.": "Beim Wechsel zu GitHub und anderen externen Links erhalten diese Dienste die Anfragedaten nach ihren eigenen Regeln."
 }

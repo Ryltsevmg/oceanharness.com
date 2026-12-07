@@ -94,7 +94,7 @@ export function PrivacyPage({ locale }: { locale: Locale }) {
         ) : (
           <p>{ui('На сайте нет форм регистрации, рекламных трекеров и встроенных сторонних счётчиков. Шрифты и изображения загружаются с домена Ocean. Страница загрузок обращается к GitHub за списком опубликованных файлов.')}</p>
         )}
-        <p>{ui('Сайт размещён на Railway. При обращении к сайту, GitHub или внешним ссылкам соответствующие сервисы получают обычные данные сетевого запроса. Правила GitHub описаны в')} <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">{ui('его политике конфиденциальности')}</a>.</p>
+        <p>{ui('Сайт размещён на Railway. При обращении к сайту Railway получает обычные данные сетевого запроса; его правила описаны в')} <a href="https://railway.com/legal/privacy">{ui('политике конфиденциальности Railway')}</a>. {ui('При переходе на GitHub и другие внешние ссылки данные запроса получают эти сервисы по своим правилам.')}</p>
       </section>
       <section className="privacy-contact" aria-labelledby="privacy-contact">
         <h2 id="privacy-contact">{ui('Вопросы о данных')}</h2>
