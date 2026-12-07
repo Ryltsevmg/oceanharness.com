@@ -184,3 +184,56 @@ test('favicon files are published and linked from the home page', () => {
   assert.match(home, /<link rel="icon" href="\/icon\.svg" type="image\/svg\+xml"/);
   assert.match(home, /<link rel="apple-touch-icon" href="\/apple-touch-icon\.png"/);
 });
+
+function passSection(path) {
+  const html = read(path);
+  const start = html.indexOf('id="ocean-pass"');
+  assert.notEqual(start, -1, `${path} has no Ocean Pass block`);
+  const open = html.lastIndexOf('<section', start);
+  const close = html.indexOf('</section>', start);
+  assert.ok(open !== -1 && close !== -1, `${path} Ocean Pass section is incomplete`);
+  return html.slice(open, close + '</section>'.length);
+}
+
+test('the home page explains Ocean Pass as a separate paid service', () => {
+  const utm = String.raw`utm_source=oceanharness(?:&amp;|&)utm_medium=site(?:&amp;|&)utm_campaign=home`;
+  const forbidden = [
+    /встроен/i,
+    /из коробки/i,
+    /в один клик/i,
+    /уже подключ/i,
+    /Настройки/,
+    /Settings/,
+    /Claude/i,
+    /Gemini/i,
+    /\+25/,
+    /₽/,
+    /дешевле/i,
+    /cheaper/i,
+    /out of the box/i,
+    /built-?in/i,
+    /one[- ]click/i,
+    /already connected/i,
+    /\b20\d{2}\b/,
+  ];
+  for (const path of ['/', '/en/']) {
+    const block = passSection(path);
+    assert.match(block, new RegExp(`href="https://oceanpass\\.ru/\\?${utm}"`), `${path} home link`);
+    assert.match(block, new RegExp(`href="https://oceanpass\\.ru/models\\?${utm}"`), `${path} models link`);
+    assert.match(block, /<code>https:\/\/oceanpass\.ru\/v1<\/code>/, `${path} base URL`);
+    assert.doesNotMatch(block, /oceanpass\.ru\/v1\?/, `${path} base URL stays free of a campaign`);
+    for (const pattern of forbidden) assert.doesNotMatch(block, pattern, `${path} matches ${pattern}`);
+  }
+  const ru = passSection('/');
+  assert.match(ru, /Ключ к ведущим моделям/);
+  assert.match(ru, /с оплатой в рублях\./);
+  assert.match(ru, /список на <a href="[^"]*oceanpass\.ru\/models\?[^"]*">oceanpass\.ru\/models<\/a>/);
+  assert.match(ru, /Ocean Pass — отдельный платный сервис автора Ocean\./);
+  assert.match(ru, /Ocean работает с Ocean Pass, как с любым OpenAI-совместимым провайдером: добавьте адрес <code>https:\/\/oceanpass\.ru\/v1<\/code> и свой ключ\./);
+  const en = passSection('/en/');
+  assert.match(en, /A key to the leading models/);
+  assert.match(en, /with payment in rubles\./);
+  assert.match(en, /list on <a href="[^"]*oceanpass\.ru\/models\?[^"]*">oceanpass\.ru\/models<\/a>/);
+  assert.match(en, /Ocean Pass is a separate paid service by the author of Ocean\./);
+  assert.match(en, /Ocean works with Ocean Pass the way it works with any OpenAI-compatible provider: add the address <code>https:\/\/oceanpass\.ru\/v1<\/code> and your own key\./);
+});
