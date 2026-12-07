@@ -13,7 +13,21 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'out');
 const CYRILLIC = /[А-Яа-яЁё]/;
-const SLUGS = ['subagent-codex', 'subagent-claude-code'];
+const SLUGS = [
+  'subagent-codex',
+  'subagent-claude-code',
+  'cc-safety-net',
+  'semgrep',
+  'snyk',
+  'sonarqube',
+  'clerk',
+  'auth0',
+  'aegis',
+  'brooks-lint',
+  'archify',
+  'answer-me-with-html',
+  'dsh-context',
+];
 const FORBIDDEN = ['ocean-plugins', 'один клик', 'one click', 'из каталога', 'from the catalog', '+25', 'встроен в Ocean', 'built into Ocean'];
 
 function fileFor(path) {
@@ -30,7 +44,7 @@ function bodyText(copy) {
   return copy.blocks.flatMap(block => [block.heading, ...(block.paragraphs ?? []), ...(block.items ?? [])]).join('\n');
 }
 
-test('plugin pages are the two public subagent bundles and nothing reserved', async () => {
+test('plugin pages are the published slugs and nothing reserved', async () => {
   const { PLUGIN_PAGES } = await import('../src/content/plugin-pages.ts');
   assert.deepEqual(PLUGIN_PAGES.map(plugin => plugin.slug), SLUGS);
   for (const slug of ['browser-control', 'computer-use']) {
@@ -111,7 +125,7 @@ test('each plugin page has one h1, canonical, ru/en hreflang, JSON-LD and the pa
       assert.equal((html.match(/class="plugin-pass"/g) ?? []).length, 1, `${path} pass blocks`);
       assert.match(html, new RegExp(`href="https://oceanpass\\.ru/\\?utm_source=oceanharness&amp;utm_medium=site&amp;utm_campaign=plugin-${slug}"`));
       assert.match(html, new RegExp(`data-ym-goal="download_click"[^>]*data-ym-slug="${slug}"`));
-      if (locale === 'ru') {
+      if (locale === 'ru' && (slug === 'subagent-codex' || slug === 'subagent-claude-code')) {
         const steps = html.indexOf('Официальная запись');
         const after = html.indexOf('Выключение снимает');
         assert.ok(steps !== -1 && after !== -1 && steps < after, `${path} enable steps precede the switch-off note`);
