@@ -1,5 +1,6 @@
 import type { Locale } from '../i18n/locales.ts';
 import type { LocalizedText, PluginIcon } from './plugins.ts';
+import { DEC21_PAGES } from './plugin-pages-dec21.ts';
 
 /**
  * Templated plugin pages, one record per URL `/plugins/<slug>/`.
@@ -47,7 +48,7 @@ const CLAUDE_SOURCE = 'https://github.com/Ryltsevmg/Ocean/tree/main/packages/sub
 /** Public Ocean repository. These plugins are not in that tree, so the page does not link any deeper. */
 const OCEAN_REPO = 'https://github.com/Ryltsevmg/Ocean/';
 
-export const PLUGIN_PAGES = [
+const PUBLISHED_PLUGIN_PAGES = [
   {
     slug: 'subagent-codex',
     product: 'Codex subagent',
@@ -1097,6 +1098,8 @@ export const PLUGIN_PAGES = [
     },
   },
 ] as const satisfies readonly PluginPage[];
+
+export const PLUGIN_PAGES = [...PUBLISHED_PLUGIN_PAGES, ...DEC21_PAGES] as const satisfies readonly PluginPage[];
 
 export type PluginSlug = (typeof PLUGIN_PAGES)[number]['slug'];
 
