@@ -126,7 +126,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
         <div className="demo-next">
           <p>{ui('Начните со своей задачи. Добавьте файлы или опишите контекст прямо в чате.')}</p>
-          <a className="text-link" href={start}>{ui('Начать работу с Ocean')} <span aria-hidden="true">→</span></a>
+          <a className="text-link" href={start} data-ym-goal="start_click">{ui('Начать работу с Ocean')} <span aria-hidden="true">→</span></a>
         </div>
       </section>
       <section id="features" className="features wrap" aria-labelledby="features-title">
@@ -183,7 +183,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
         <div className="faq-answers">
           <div><h3>{ui('Нужна ли подписка на модель?')}</h3><p>{ui('Подключите свой аккаунт или API-ключ. Доступ к моделям и стоимость определяет выбранный провайдер.')}</p></div>
-          <div><h3>{ui('С чего начать после установки?')}</h3><p>{ui('Добавьте провайдера в «Настройки → Модели» и создайте первую сессию.')} <a href={start}>{ui('Пройти настройку шаг за шагом')}</a>.</p></div>
+          <div><h3>{ui('С чего начать после установки?')}</h3><p>{ui('Добавьте провайдера в «Настройки → Модели» и создайте первую сессию.')} <a href={start} data-ym-goal="start_click">{ui('Пройти настройку шаг за шагом')}</a>.</p></div>
         </div>
       </section>
       <section id="ocean-pass" className="pass wrap" aria-labelledby="pass-title">
@@ -198,7 +198,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             )}
           </p>
           <p className="pass-note">{ui('Ocean Pass — отдельный платный сервис автора Ocean.')}</p>
-          <a className="button primary" href={PASS_HOME}>{ui('Открыть Ocean Pass')} <span><Mark>{EXTERNAL}</Mark></span></a>
+          <a className="button primary" href={PASS_HOME} data-ym-goal="pass_click">{ui('Открыть Ocean Pass')} <span><Mark>{EXTERNAL}</Mark></span></a>
         </div>
         <div className="pass-aside">
           <p>

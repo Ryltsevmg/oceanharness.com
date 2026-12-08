@@ -63,7 +63,7 @@ export function DownloadsPage({ locale }: { locale: Locale }) {
           <p className="eyebrow">{ui('Перед первым запуском')}</p>
           <h2 id="help-title">{ui('Пара простых шагов')}</h2>
           <p>{ui('Установите приложение, подключите модель и начните разговор.')}</p>
-          <a className="text-link" href={`${localizedPath('start', locale)}#install`}>{ui('Инструкция первого запуска')} <span aria-hidden="true">→</span></a>
+          <a className="text-link" href={`${localizedPath('start', locale)}#install`} data-ym-goal="start_click">{ui('Инструкция первого запуска')} <span aria-hidden="true">→</span></a>
         </div>
         <div className="download-faq">
           <details>
@@ -72,11 +72,11 @@ export function DownloadsPage({ locale }: { locale: Locale }) {
           </details>
           <details>
             <summary>{ui('Как установить Ocean?')}</summary>
-            <p>{ui('На macOS откройте DMG или распакуйте ZIP и перенесите приложение в «Программы». На Windows запустите скачанный установщик. На Linux распакуйте TAR.GZ, откройте полученную папку в терминале и выполните')} <code>./ocean</code>{ui('. Если скачан AppImage, разрешите запуск файла в его свойствах.')} <a href={`${localizedPath('start', locale)}#install`}>{ui('Подробнее об установке')}</a>.</p>
+            <p>{ui('На macOS откройте DMG или распакуйте ZIP и перенесите приложение в «Программы». На Windows запустите скачанный установщик. На Linux распакуйте TAR.GZ, откройте полученную папку в терминале и выполните')} <code>./ocean</code>{ui('. Если скачан AppImage, разрешите запуск файла в его свойствах.')} <a href={`${localizedPath('start', locale)}#install`} data-ym-goal="start_click">{ui('Подробнее об установке')}</a>.</p>
           </details>
           <details>
             <summary>{ui('Что нужно после установки?')}</summary>
-            <p>{ui('Откройте «Настройки → Модели» и нажмите «Добавить провайдера моделей». Укажите данные подключения и нажмите «Применить». Затем создайте новую сессию и выберите модель.')} <a href={`${localizedPath('start', locale)}#model`}>{ui('Настройка и первая задача')}</a>.</p>
+            <p>{ui('Откройте «Настройки → Модели» и нажмите «Добавить провайдера моделей». Укажите данные подключения и нажмите «Применить». Затем создайте новую сессию и выберите модель.')} <a href={`${localizedPath('start', locale)}#model`} data-ym-goal="start_click">{ui('Настройка и первая задача')}</a>.</p>
           </details>
         </div>
       </section>

@@ -22,7 +22,7 @@ export function navLinks(locale: Locale, ui: Translate, current: Current): reado
     start,
     { label: ui('Плагины'), href: localizedPath('plugins', locale), current: current === 'plugins' },
     { label: ui('Скачать'), href: localizedPath('downloads', locale), current: current === 'downloads' },
-    { label: `${ui('GitHub')} `, href: 'https://github.com/Ryltsevmg/Ocean', current: false, external: true },
+    { label: `${ui('GitHub')} `, href: 'https://github.com/Ryltsevmg/Ocean', current: false, external: true, goal: 'github_click' },
   ];
 }
 
@@ -45,16 +45,17 @@ export function headerLabels(ui: Translate) {
 /**
  * Footer links: the internal routes, support, Ocean Pass and source.
  *
- * Plugin pages pass `pass: false` so they do not link to oceanpass.ru. Every other page keeps the link.
+ * Plugin pages pass `pass: false` so they do not link to oceanpass.ru and do not emit `pass_click`. Every other
+ * page keeps the link.
  */
 export function footerLinks(locale: Locale, ui: Translate, options?: { readonly pass?: boolean }): readonly NavLink[] {
   const links: NavLink[] = [
-    { label: ui('Первый запуск'), href: localizedPath('start', locale) },
+    { label: ui('Первый запуск'), href: localizedPath('start', locale), goal: 'start_click' },
     { label: ui('Плагины'), href: localizedPath('plugins', locale) },
     { label: ui('Поддержка'), href: 'https://t.me/oceanchatsupportbot' },
     { label: ui('Конфиденциальность'), href: localizedPath('privacy', locale) },
   ];
-  if (options?.pass !== false) links.push({ label: ui('Ocean Pass'), href: 'https://oceanpass.ru', external: true });
-  links.push({ label: `${ui('GitHub')} `, href: 'https://github.com/Ryltsevmg/Ocean', external: true });
+  if (options?.pass !== false) links.push({ label: ui('Ocean Pass'), href: 'https://oceanpass.ru', external: true, goal: 'pass_click' });
+  links.push({ label: `${ui('GitHub')} `, href: 'https://github.com/Ryltsevmg/Ocean', external: true, goal: 'github_click' });
   return links;
 }

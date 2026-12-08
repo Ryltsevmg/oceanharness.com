@@ -48,7 +48,7 @@ export function PageShell({
           <a className="brand" href={localizedPath('home', locale)}>Ocean</a>
           <div className="footer-links">
             {footerLinks(locale, ui, { pass }).map(link => (
-              <a key={link.href} href={link.href}>
+              <a key={link.href} href={link.href} {...(link.goal ? { 'data-ym-goal': link.goal } : {})}>
                 {link.label}
                 {link.external ? <span aria-hidden="true">↗</span> : null}
               </a>

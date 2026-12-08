@@ -71,6 +71,12 @@ test('the checked snapshot renders without any request finishing, and unavailabl
   let resolveFetch;
   const { container, root } = mount(() => new Promise(resolve => { resolveFetch = resolve; }));
   assert.deepEqual(cardsOf(container), ['mac-arm64']);
+  const button = container.querySelector('.download-button');
+  assert.equal(button.getAttribute('data-ym-goal'), 'download_click');
+  assert.equal(button.getAttribute('data-ym-platform'), 'mac');
+  assert.equal(button.getAttribute('data-ym-arch'), 'arm64');
+  assert.equal(container.querySelector('.release-notes').getAttribute('data-ym-goal'), 'github_click');
+  assert.equal(container.querySelector('.downloads-all').getAttribute('data-ym-goal'), 'github_click');
   assert.equal(statusOf(container), 'Загрузки проверены 19 ноября 2026.');
   assert.match(container.querySelector('.download-missing').textContent, /macOS Intel/);
   assert.equal(container.querySelector('[data-download-retry]').hidden, true);

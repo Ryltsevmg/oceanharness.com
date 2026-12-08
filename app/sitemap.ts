@@ -10,10 +10,11 @@ import { PAGES, localizedUrl, pageLocales, SITE_ORIGIN } from '../src/i18n/local
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
   const entries: MetadataRoute.Sitemap = [];
   for (const item of PAGES) {
-    for (const locale of pageLocales(item.key)) entries.push({ url: localizedUrl(item.key, locale) });
-    if (item.privacyLegacy) entries.push({ url: `${SITE_ORIGIN}${item.path}` });
+    for (const locale of pageLocales(item.key)) entries.push({ url: localizedUrl(item.key, locale), lastModified });
+    if (item.privacyLegacy) entries.push({ url: `${SITE_ORIGIN}${item.path}`, lastModified });
   }
   return entries;
 }

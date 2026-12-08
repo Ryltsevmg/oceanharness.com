@@ -104,7 +104,7 @@ export function PluginDetailPage({ plugin, locale }: { plugin: PluginRecord; loc
         >
           {ui('Скачать Ocean')} <span aria-hidden="true">↓</span>
         </a>
-        <a className="text-link" href={plugin.sourceUrl}>GitHub <span aria-hidden="true">↗</span></a>
+        <a className="text-link" href={plugin.sourceUrl} data-ym-goal="github_click" data-ym-slug={plugin.slug}>GitHub <span aria-hidden="true">↗</span></a>
       </div>
       {jsonLd(breadcrumb)}
       {jsonLd(application)}

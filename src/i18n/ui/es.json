@@ -87,7 +87,6 @@
   "Доступ ко всем сайтам:": "Acceso a todos los sitios:",
   "Доступны чтение интерфейса, снимки окон и управление. Приложения, запущенные от администратора, могут отказать в доступе.": "Se permiten la lectura de interfaces, las capturas de ventanas y el control. Las aplicaciones ejecutadas como administrador pueden denegar el acceso.",
   "Доступны чтение элементов интерфейса и действия, которые предоставляет само приложение. Снимки экрана, обычный ввод мышью и клавиатурой, запуск приложений не поддерживаются.": "Se pueden leer los elementos de la interfaz y realizar las acciones que ofrece la aplicación. No se admiten capturas de pantalla, entrada normal de ratón y teclado ni el inicio de aplicaciones.",
-  "его политике конфиденциальности": "su declaración de privacidad",
   "Если вы используете собственную конфигурацию": "Si usas tu propia configuración",
   "Если карточки нет в списке, плагин ещё не установлен.": "Si la tarjeta no aparece en la lista, el plugin aún no está instalado.",
   "Если нативный компонент недоступен,": "Si el componente nativo no está disponible,",
@@ -177,7 +176,7 @@
   "Нужна ли подписка на модель?": "¿Necesito una suscripción a un modelo?",
   "Нужна помощь с подключением?": "¿Necesitas ayuda para conectar?",
   "Нужно согласовать дату запуска, распределить оставшиеся задачи и решить, кто проверяет результат. Вся команда может выделить полчаса.": "Hay que acordar la fecha de lanzamiento, repartir las tareas pendientes y decidir quién revisará el resultado. Todo el equipo dispone de media hora.",
-  "Обновлено 17 ноября 2026.": "Actualizado el 17 de noviembre de 2026.",
+  "Обновлено 7 декабря 2026.": "Actualizado el 7 de diciembre de 2026.",
   "обработка запрошенных записей переданных вкладок.": "procesar las grabaciones solicitadas de pestañas compartidas.",
   "обратитесь в поддержку": "contacta con soporte",
   "Опишите задачу": "Describe la tarea",
@@ -274,7 +273,7 @@
   "Расширение сохраняет данные сопряжения и настройки в хранилище расширений Chrome. Данные доступа к сервису связи и записи задач Ocean хранятся отдельно. Удаление расширения удаляет его локальное хранилище. При этом журналы чатов Ocean, файлы сервиса связи и уже переданные провайдеру модели копии остаются: ими нужно управлять в соответствующем приложении или сервисе.": "La extensión guarda los datos de vinculación y los ajustes en el almacenamiento de extensiones de Chrome. Los datos de acceso al servicio de enlace y los registros de tareas de Ocean se guardan por separado. Al eliminar la extensión, se elimina su almacenamiento local. Los registros de chats de Ocean, los archivos del servicio de enlace y las copias ya enviadas al proveedor del modelo permanecen; debes gestionarlos en la aplicación o el servicio correspondiente.",
   "Ручной шаг": "Paso manual",
   "С чего начать после установки?": "¿Por dónde empiezo tras instalarlo?",
-  "Сайт размещён на GitHub Pages. При обращении к сайту, GitHub или внешним ссылкам соответствующие сервисы получают обычные данные сетевого запроса. Правила GitHub описаны в": "El sitio está alojado en GitHub Pages. Al acceder al sitio, a GitHub o a enlaces externos, los servicios correspondientes reciben los datos habituales de una solicitud de red. Las normas de GitHub se describen en",
+  "Сайт размещён на Railway. При обращении к сайту Railway получает обычные данные сетевого запроса; его правила описаны в": "El sitio está alojado en Railway. Al acceder al sitio, Railway recibe los datos habituales de una solicitud de red; sus normas se describen en",
   "Сайты": "Sitios web",
   "Сверить готовность": "Revisar el estado",
   "связь всплывающих окон и переходов с вкладками задачи.": "asociar ventanas emergentes y navegación con las pestañas de la tarea.",
@@ -360,5 +359,10 @@
   "Все плагины уже внутри.": "Cada plugin ya incluido.",
   "Ocean — открытое настольное приложение. Подключайте любые модели, управляйте браузером, ставьте плагины в один клик и работайте в одном чате.": "Ocean es una aplicación de escritorio de código abierto. Trae cualquier modelo, controla el navegador, instala plugins en un clic y trabaja en un solo chat.",
   "Ocean — harness для AI-агентов": "Ocean — harness para agentes de IA",
-  "Harness для AI-агентов. Все плагины уже внутри.": "Harness para agentes IA. Cada plugin ya incluido."
+  "Harness для AI-агентов. Все плагины уже внутри.": "Harness para agentes IA. Cada plugin ya incluido.",
+  "На сайте нет форм регистрации. Шрифты и изображения загружаются с домена Ocean. Страница загрузок обращается к GitHub за списком опубликованных файлов.": "El sitio no contiene formularios de registro. Las fuentes y las imágenes se cargan desde el dominio de Ocean. La página de descargas consulta GitHub para obtener la lista de archivos publicados.",
+  "На страницах на русском и английском при сборке с номером счётчика подключается Яндекс Метрика. Включены карта кликов, учёт переходов по ссылкам и точный показатель отказов. Запись сессий Вебвизора выключена. Сайт отправляет цели download_click (скачивание файла с указанием платформы), github_click (переход на GitHub), pass_click (переход в Ocean Pass), start_click (переход к первому запуску) и plugin_page_view (просмотр страницы плагина). На остальных языках счётчик не подключается. Cookie и срок их хранения задаёт Яндекс; что собирает Метрика, описано в": "En las páginas en ruso y en inglés, Yandex Metrica se incluye si la compilación tiene un número de contador. El mapa de clics, el seguimiento de enlaces y el rebote preciso están activados. La grabación de sesiones (Webvisor) está desactivada. El sitio envía los objetivos download_click (descarga de un archivo, con la plataforma), github_click (paso a GitHub), pass_click (paso a Ocean Pass), start_click (paso a la guía de primer arranque) y plugin_page_view (vista de una página de plugin). En los demás idiomas el contador no se incluye. Yandex define las cookies y su plazo de conservación; lo que recoge Metrica se describe en",
+  "политике конфиденциальности Яндекса": "la política de privacidad de Yandex",
+  "политике конфиденциальности Railway": "la política de privacidad de Railway",
+  "При переходе на GitHub и другие внешние ссылки данные запроса получают эти сервисы по своим правилам.": "Al seguir un enlace a GitHub u otro sitio externo, esos servicios reciben los datos de la solicitud según sus propias normas."
 }
