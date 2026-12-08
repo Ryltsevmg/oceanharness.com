@@ -7,7 +7,11 @@ import { PageShell } from '../components/page-shell.tsx';
 
 /**
  * The landing page: hero, a scripted chat demo, three feature steps, the equipment list, permissions, FAQ,
- * the Ocean Pass block for users in Russia, and the install call.
+ * the Ocean Pass block, and the install call.
+ *
+ * Ocean Pass is a separate paid service. The block links to it with a placement UTM and says Ocean uses it like any
+ * OpenAI-compatible provider: the reader adds https://oceanpass.ru/v1 and their own key. That base URL has no UTM,
+ * because it is pasted into a provider form.
  *
  * The demo block is decorative markup, not a widget: every pane is `aria-hidden` because it illustrates a finished
  * exchange rather than offering one. The `js` class and the language picker live in the shared chrome.
@@ -25,6 +29,24 @@ function Mark({ children }: { children: ReactNode }) {
 const DOWNLOAD = <><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></>;
 const EXTERNAL = <><path d="M7 17 17 7" /><path d="M7 7h10v10" /></>;
 const GLOBE = <><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></>;
+
+const PASS_HOME = 'https://oceanpass.ru/?utm_source=oceanharness&utm_medium=site&utm_campaign=home';
+const PASS_MODELS = 'https://oceanpass.ru/models?utm_source=oceanharness&utm_medium=site&utm_campaign=home';
+const PASS_MODELS_LABEL = 'oceanpass.ru/models';
+const PASS_BASE_URL = 'https://oceanpass.ru/v1';
+
+/** Wrap one public URL that every translation keeps verbatim, so the link target cannot drift from the words. */
+function withMark(text: string, needle: string, mark: (value: string) => ReactNode): ReactNode {
+  const index = text.indexOf(needle);
+  if (index < 0) return text;
+  return (
+    <>
+      {text.slice(0, index)}
+      {mark(needle)}
+      {text.slice(index + needle.length)}
+    </>
+  );
+}
 
 export function homeMetadata(locale: Locale): Metadata {
   const ui = messages(locale);
@@ -167,15 +189,28 @@ export function HomePage({ locale }: { locale: Locale }) {
       <section id="ocean-pass" className="pass wrap" aria-labelledby="pass-title">
         <div>
           <p className="eyebrow">{ui('Ocean Pass')}</p>
-          <h2 id="pass-title">{ui('GPT, Claude и Gemini')}<br />{ui('в России — через один ключ.')}</h2>
-          <p className="section-lead">{ui('Один API-ключ к ведущим моделям. Оплата в рублях, закрывающие документы для ИП и ООО.')}</p>
-          <a className="button primary" href="https://oceanpass.ru" data-ym-goal="pass_click">{ui('Открыть Ocean Pass')} <span><Mark>{EXTERNAL}</Mark></span></a>
+          <h2 id="pass-title">{ui('Ключ к ведущим моделям')}<br />{ui('с оплатой в рублях.')}</h2>
+          <p className="section-lead">
+            {withMark(
+              ui('Нужен ключ к ведущим моделям (список на oceanpass.ru/models)? Ocean Pass даёт один API-ключ, совместимый с OpenAI API. Оплата картой РФ или по счёту, закрывающие документы для ИП и ООО.'),
+              PASS_MODELS_LABEL,
+              label => <a href={PASS_MODELS}>{label}</a>,
+            )}
+          </p>
+          <p className="pass-note">{ui('Ocean Pass — отдельный платный сервис автора Ocean.')}</p>
+          <a className="button primary" href={PASS_HOME} data-ym-goal="pass_click">{ui('Открыть Ocean Pass')} <span><Mark>{EXTERNAL}</Mark></span></a>
         </div>
         <div className="pass-aside">
-          <p>{ui('В Ocean, Cursor, Cline и Claude Code меняется только base_url.')}</p>
+          <p>
+            {withMark(
+              ui('Ocean работает с Ocean Pass, как с любым OpenAI-совместимым провайдером: добавьте адрес https://oceanpass.ru/v1 и свой ключ.'),
+              PASS_BASE_URL,
+              label => <code>{label}</code>,
+            )}
+          </p>
           <dl className="pass-url">
             <dt><code>base_url</code></dt>
-            <dd><code>https://oceanpass.ru/v1</code></dd>
+            <dd><code>{PASS_BASE_URL}</code></dd>
           </dl>
         </div>
       </section>

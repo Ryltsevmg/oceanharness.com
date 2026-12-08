@@ -148,6 +148,7 @@ p { color: var(--muted); }
 .pass { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; border-top: 1px solid var(--line); padding-block: 72px; }
 .pass h2 { font-size: clamp(30px, 2.8vw, 40px); margin-top: 22px; line-height: 1.15; }
 .pass .section-lead { margin-top: 22px; max-width: 520px; }
+.pass-note { margin-top: 16px; max-width: 520px; font-size: 16px; line-height: 1.6; }
 .pass .button { margin-top: 28px; }
 .pass-aside { display: grid; gap: 20px; align-content: center; }
 .pass-aside > p { font-size: 16px; line-height: 1.6; }

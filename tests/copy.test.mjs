@@ -77,6 +77,22 @@ test('the twelve published cards keep their ids and guides', async () => {
   assert.equal(PLUGINS.find(plugin => plugin.id === 'super-agent').title.ru, 'Доска задач');
 });
 
+test('homepage Ocean Pass copy keeps the public URLs and drops the forbidden claims', () => {
+  const lead = 'Нужен ключ к ведущим моделям (список на oceanpass.ru/models)? Ocean Pass даёт один API-ключ, совместимый с OpenAI API. Оплата картой РФ или по счёту, закрывающие документы для ИП и ООО.';
+  const aside = 'Ocean работает с Ocean Pass, как с любым OpenAI-совместимым провайдером: добавьте адрес https://oceanpass.ru/v1 и свой ключ.';
+  const note = 'Ocean Pass — отдельный платный сервис автора Ocean.';
+  const forbidden = [/встроен/i, /из коробки/i, /в один клик/i, /уже подключ/i, /Настройки/, /Settings →/, /\+25/, /Claude/i, /Gemini/i, /дешевле/i, /cheaper/i, /out of the box/i, /built-?in/i, /one[- ]click/i];
+  for (const locale of LOCALES) {
+    const texts = [catalogs[locale][lead], catalogs[locale][aside], catalogs[locale][note]];
+    assert.ok(texts.every(text => typeof text === 'string' && text.trim()), `${locale} is missing Ocean Pass copy`);
+    assert.match(texts[0], /oceanpass\.ru\/models/, `${locale} models address`);
+    assert.match(texts[1], /https:\/\/oceanpass\.ru\/v1(?!\?)/, `${locale} base URL`);
+    for (const text of texts) {
+      for (const pattern of forbidden) assert.doesNotMatch(text, pattern, `${locale} ${pattern}`);
+    }
+  }
+});
+
 test('the plugin catalog is complete and points at real guides', async () => {
   const { PLUGINS } = await import('../src/content/plugins.ts');
   const { PAGES } = await import('../src/i18n/locales.ts');
