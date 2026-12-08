@@ -5,16 +5,76 @@
 
 # Railway terminates TLS at the edge and sets PORT.
 # Directory paths without a slash redirect with 301, like GitHub Pages (Caddy's
-# default canonical redirect is 308). A missing path returns 404.html with status
-# 404; /404.html itself is 200.
+# default canonical redirect is 308). {http.request.uri.prefixed_query} is "?query"
+# when a query is present and empty otherwise, so the query survives and a request
+# without one does not gain a dangling "?". A missing path returns 404.html with
+# status 404; /404.html itself is 200.
+#
+# /go/{src}/{target}[/campaign] is a short link. The response is always 302.
+# Location is built only from the maps below, plus a campaign that already matched
+# [a-z0-9_]+. Anything else (unknown code, extra segment, query, other characters)
+# goes to https://oceanharness.com/ with no tags.
 :{$PORT:8080} {
 	root * /srv
+
+	# Both matchers run together: the regexp allows only the short-link shape,
+	# and query "" rejects any query string (so "/x?y" cannot sneak in).
+	@go {
+		path_regexp go ^/go/([a-z]+)/([a-z0-9-]+)(?:/([a-z0-9_]+))?/?$
+		query ""
+	}
+	@goPrefix path_regexp ^/go(?:/|$)
 	@needsSlash {
 		not path */
 		file {path}/index.html
 	}
-	redir @needsSlash {path}/ 301
-	file_server
+	# query "" and go_matched are both required. path_regexp stores captures as soon
+	# as the path matches, even when another matcher in the same set rejects the
+	# request, so a leaked capture must not be enough to build a Location.
+	@goCampaign {
+		query ""
+		vars go_matched yes
+		expression `{go_src} != "" && {go_dest} != "" && {re.go.3} != ""`
+	}
+	@goPlain {
+		query ""
+		vars go_matched yes
+		expression `{go_src} != "" && {go_dest} != "" && {re.go.3} == ""`
+	}
+
+	route {
+		# Evaluating @go stores the capture groups. The flag is set only when that
+		# matcher accepts the request, so a path_regexp side effect alone is not enough.
+		vars @go go_matched yes
+
+		map {re.go.1} {go_src} {
+			yt youtube
+			fb facebook
+			ig instagram
+			th threads
+			tg telegram
+			x x
+			vk vk
+			tt tiktok
+			default ""
+		}
+		map {re.go.2} {go_dest} {
+			site https://oceanharness.com/
+			en https://oceanharness.com/en/
+			start https://oceanharness.com/start/
+			plugins https://oceanharness.com/plugins/
+			pass https://oceanpass.ru/
+			en-start https://oceanharness.com/en/start/
+			default ""
+		}
+
+		redir @goCampaign "{go_dest}?utm_source={go_src}&utm_medium=social&utm_campaign={re.go.3}" 302
+		redir @goPlain "{go_dest}?utm_source={go_src}&utm_medium=social" 302
+		redir @goPrefix https://oceanharness.com/ 302
+		redir @needsSlash {path}/{http.request.uri.prefixed_query} 301
+		file_server
+	}
+
 	handle_errors {
 		rewrite * /404.html
 		file_server
