@@ -2,6 +2,7 @@ import type { Locale } from '../i18n/locales.ts';
 import type { LocalizedText, PluginIcon } from './plugins.ts';
 import { DEC21_PAGES } from './plugin-pages-dec21.ts';
 import { JAN_PAGES } from './plugin-pages-jan.ts';
+import { JAN04_PAGES } from './plugin-pages-jan04.ts';
 
 /**
  * Templated plugin pages, one record per URL `/plugins/<slug>/`.
@@ -1100,7 +1101,7 @@ const PUBLISHED_PLUGIN_PAGES = [
   },
 ] as const satisfies readonly PluginPage[];
 
-export const PLUGIN_PAGES = [...PUBLISHED_PLUGIN_PAGES, ...DEC21_PAGES, ...JAN_PAGES] as const satisfies readonly PluginPage[];
+export const PLUGIN_PAGES = [...PUBLISHED_PLUGIN_PAGES, ...DEC21_PAGES, ...JAN_PAGES, ...JAN04_PAGES] as const satisfies readonly PluginPage[];
 
 export type PluginSlug = (typeof PLUGIN_PAGES)[number]['slug'];
 
