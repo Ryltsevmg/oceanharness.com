@@ -54,7 +54,8 @@ certificate are carried by `public/CNAME` and the Pages domain settings.
 Railway builds the same export with the root `Dockerfile` (Bun 1.4.4, Node 24, Caddy serving `out/`). The
 container listens on `PORT`. GitHub Pages can stay up until DNS is pointed at the Railway service.
 Yandex Metrika is included only when the build has `NEXT_PUBLIC_YM_ID`; the Dockerfile takes that value as `ARG`.
-The counter is limited to the Russian and English pages. Goal names are in `docs/analytics.md`.
+Google Analytics 4 (`G-W36WG5MHW2`) is included on the same Russian and English pages. The measurement id is fixed
+in the source, so the image does not take a second build argument. Goal names are in `docs/analytics.md`.
 
 ## Pages and content
 

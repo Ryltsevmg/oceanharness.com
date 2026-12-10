@@ -206,12 +206,52 @@ test('privacy pages name the host Railway, and only counted locales name Yandex 
   assert.equal(ru.includes(denied), false);
   assert.match(ru, /Яндекс Метрика/);
   assert.match(ru, /https:\/\/yandex\.ru\/legal\/confidential\//);
+  assert.match(ru, /На тех же страницах подключается Google Analytics\. На остальных языках он не подключается\./);
+  assert.match(ru, /Обновлено 10 декабря 2026\./);
   assert.equal(en.includes('embedded third-party analytics'), false);
   assert.match(en, /Yandex Metrica/);
   assert.match(en, /https:\/\/yandex\.com\/legal\/confidential\//);
+  assert.match(en, /Google Analytics is added on the same pages\. It is not added on the other languages\./);
+  assert.match(en, /Updated December 10, 2026\./);
   assert.match(de, /keine Registrierungsformulare, Werbetracker oder eingebetteten Analysedienste/);
   assert.equal(de.includes('Yandex Metrica'), false);
   assert.equal(de.includes('Яндекс Метрика'), false);
+  assert.equal(de.includes('Google Analytics'), false);
+});
+
+test('Google Analytics is on the Russian and English pages once, and absent elsewhere', () => {
+  const id = 'G-W36WG5MHW2';
+  const without = new Set(['zh', 'ja', 'es', 'fr', 'de', 'pt', 'ko']);
+  const files = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) walk(path);
+      else if (entry.name.endsWith('.html')) files.push(path);
+    }
+  };
+  walk(OUT);
+  assert.ok(files.length > 0, 'the export has HTML pages');
+  for (const file of files) {
+    const rel = file.slice(OUT.length);
+    const top = rel.replace(/^\//, '').split('/')[0];
+    // The not-found document renders its own `<html>` and is not `DocumentShell`, so it has no tag.
+    // Next writes it three times: `/404.html` (what Caddy serves), `/404/index.html` and `/_not-found/index.html`.
+    const notFound = rel === '/404.html' || rel.startsWith('/404/') || rel.startsWith('/_not-found/');
+    const expectTag = !notFound && !without.has(top);
+    const html = readFileSync(file, 'utf8');
+    const count = html.split(id).length - 1;
+    assert.equal(count, expectTag ? 1 : 0, `${rel} measurement id count`);
+    if (expectTag) {
+      assert.equal(html.split('google-analytics').length - 1, 1, `${rel} tag`);
+      assert.match(html, /window\.gtag=window\.gtag\|\|function\(\)\{window\.dataLayer\.push\(arguments\);\}/);
+      assert.match(html, /window\.gtag\('js',new Date\(\)\);window\.gtag\('config',id\)/);
+      assert.match(html, /https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=/);
+    } else {
+      assert.equal(html.includes('googletagmanager.com'), false, rel);
+      assert.equal(html.includes('google-analytics'), false, rel);
+    }
+  }
 });
 
 test('download, GitHub, Ocean Pass and first-run links carry the Metrika goals', () => {

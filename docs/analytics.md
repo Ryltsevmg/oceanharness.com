@@ -2,6 +2,8 @@
 
 Yandex Metrika is added by `DocumentShell` through `next/script` with `strategy="afterInteractive"`. The counter number is the build variable `NEXT_PUBLIC_YM_ID` (digits only). On Railway that variable is a build variable, declared as `ARG NEXT_PUBLIC_YM_ID` in the Dockerfile. The script is inserted only for the Russian and English locales. A build without the variable contains no counter and no `mc.yandex.ru` URL.
 
+Google Analytics 4 is added in the same shell and with the same strategy, on the Russian and English pages only. The measurement id is `G-W36WG5MHW2`. The inline script defines `gtag`, calls `gtag('config', id)`, and inserts `https://www.googletagmanager.com/gtag/js?id=` plus that id. The other seven locales and the standalone 404 document do not include it. A client-side navigation that keeps the shell mounted does not add a second tag; later history changes are recorded when GA4 enhanced measurement is on.
+
 The loader calls `ym(id, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false })`. Webvisor is off.
 
 Every goal goes through one guard: if the id is missing or `window.ym` is not a function, the call does nothing. The call is `ym(id, 'reachGoal', goal, params)`.
