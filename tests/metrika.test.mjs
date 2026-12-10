@@ -127,4 +127,6 @@ test('Russian and English privacy name Metrika and Railway, and the other locale
   assert.equal(source.includes('Правила GitHub описаны'), false);
   assert.match(source, /metrikaLocale\(locale\)/);
   assert.match(source, /встроенных сторонних счётчиков/);
+  assert.match(source, /Google Analytics/);
+  assert.match(source, /На тех же страницах подключается Google Analytics/);
 });
