@@ -3,7 +3,7 @@ import { PageShell } from '../src/components/page-shell.tsx';
 import { localizedPath } from '../src/i18n/locales.ts';
 import { messages } from '../src/i18n/messages.ts';
 
-export const viewport: Viewport = { themeColor: '#0b111c' };
+export const viewport: Viewport = { themeColor: '#030b16' };
 
 /**
  * The `404.html` GitHub Pages serves for an unknown address.

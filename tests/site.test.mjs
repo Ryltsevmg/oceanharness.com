@@ -52,7 +52,7 @@ test('each page declares its own language, canonical and description', () => {
       assert.equal(attribute(html, /<html lang="([^"]+)"/), HTML_LANG[locale], `lang of ${path}`);
       assert.equal(attribute(html, /<link rel="canonical" href="([^"]+)"/), `https://oceanharness.com${path}`, `canonical of ${path}`);
       assert.match(html, /<meta name="description" content="[^"]+"/, `description of ${path}`);
-      assert.match(html, /<meta name="theme-color" content="#0b111c"/, `theme color of ${path}`);
+      assert.match(html, /<meta name="theme-color" content="#030b16"/, `theme color of ${path}`);
       assert.match(html, /<meta property="og:image" content="https:\/\/oceanharness\.com\/assets\/ocean-social\.jpg"/, `og image of ${path}`);
       assert.match(html, /<meta name="twitter:card" content="summary_large_image"/, `twitter card of ${path}`);
     }

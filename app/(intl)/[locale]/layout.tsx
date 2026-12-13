@@ -11,7 +11,7 @@ import type { Locale } from '../../../src/i18n/locales.ts';
  */
 
 /** The browser chrome colour the published pages declare. */
-export const viewport: Viewport = { themeColor: '#0b111c' };
+export const viewport: Viewport = { themeColor: '#030b16' };
 
 export default async function IntlLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;

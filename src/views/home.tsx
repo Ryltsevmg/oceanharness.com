@@ -3,18 +3,18 @@ import type { Metadata } from 'next';
 import { localizedPath, type Locale } from '../i18n/locales.ts';
 import { messages } from '../i18n/messages.ts';
 import { pageMetadata } from '../i18n/metadata.ts';
+import { ProductGallery } from '../components/product-gallery.tsx';
 import { PageShell } from '../components/page-shell.tsx';
 
 /**
- * The landing page: hero, a scripted chat demo, three feature steps, the equipment list, permissions, FAQ,
+ * The landing page: hero, a gallery of Ocean sessions, three feature steps, the equipment list, permissions, FAQ,
  * the Ocean Pass block, and the install call.
  *
  * Ocean Pass is a separate paid service. The block links to it with a placement UTM and says Ocean uses it like any
  * OpenAI-compatible provider: the reader adds https://oceanpass.ru/v1 and their own key. That base URL has no UTM,
  * because it is pasted into a provider form.
  *
- * The demo block is decorative markup, not a widget: every pane is `aria-hidden` because it illustrates a finished
- * exchange rather than offering one. The `js` class and the language picker live in the shared chrome.
+ * The screenshots show real Ocean views with illustrative session data.
  */
 
 /** A stroked line icon from the published set; `.icon` sizes it and sets the stroke weight. */
@@ -68,62 +68,33 @@ export function HomePage({ locale }: { locale: Locale }) {
     <PageShell locale={locale} ui={ui} page="home" current="features" className="landing">
       <section className="hero" aria-labelledby="hero-title">
         <div className="wrap hero-inner">
-          <p className="eyebrow">{ui('Ocean / открытый код')}</p>
-          <h1 id="hero-title">{ui('Harness для AI-агентов.')}<br />{ui('Все плагины уже внутри.')}</h1>
+          <h1 id="hero-title">{ui('AI-агенты')}<br />{ui('для разработки')}</h1>
           <div className="hero-art" aria-hidden="true">
-            <picture>
-              <source type="image/webp" srcSet="/assets/ocean-whale-640.webp 640w, /assets/ocean-whale-1040.webp 1040w, /assets/ocean-whale-1672.webp 1672w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 760px) calc(100vw - 48px), (max-width: 1440px) 73vw, 1050px" />
-              <img src="/ocean-whale-line.png" alt="" width="1672" height="941" fetchPriority="high" />
-            </picture>
+            <span className="sunbeams" /><span className="plankton" />
+            <img src="/assets/dive-1672.webp" srcSet="/assets/dive-960.webp 960w, /assets/dive-1672.webp 1672w" sizes="(max-width: 760px) 140vw, 88vw" alt="" width="1672" height="941" fetchPriority="high" />
           </div>
-          <p className="lead">{ui('Ocean — открытое настольное приложение. Подключайте любые модели, управляйте браузером, ставьте плагины в один клик и работайте в одном чате.')}</p>
+          <p className="lead">{ui('Откройте проект и опишите задачу. Команда Ocean разберётся в коде, внесёт изменения и запустит тесты. Вы проверите результат перед коммитом.')}</p>
           <div className="actions">
-            <a className="button primary" href={downloads}>{ui('Скачать Ocean')} <span><Mark>{DOWNLOAD}</Mark></span></a>
-            <a className="button secondary" href="#demo">{ui('Как работает Ocean')} <span><Mark>{DOWNLOAD}</Mark></span></a>
+            <a className="button primary" href={downloads}><Mark>{DOWNLOAD}<path d="M4 20h16" /></Mark> {ui('Скачать Ocean')}</a>
+            <a className="button secondary" href="#demo"><Mark><circle cx="12" cy="12" r="10" /><path fill="currentColor" stroke="none" d="M10 7.5v9l7-4.5z" /></Mark> {ui('Как работает Ocean')}</a>
           </div>
           <p className="hero-note">{ui('macOS, Windows и Linux.')}</p>
         </div>
       </section>
-      <section id="demo" className="demo wrap" aria-labelledby="demo-title">
-        <div className="demo-heading">
-          <h2 id="demo-title" className="eyebrow">{ui('От заметок — к готовому плану')}</h2>
-          <span>{ui('Пример работы Ocean')}</span>
-        </div>
-        <div className="app-preview">
-          <div className="app-titlebar" aria-hidden="true"><span className="window-dots"><i /><i /><i /></span><span>Ocean</span></div>
-          <aside className="app-sidebar" aria-hidden="true">
-            <div className="app-brand"><img src="/ocean-logo.svg" alt="" width="36" height="36" />Ocean</div>
-            <div className="app-new">{ui('+ Новая сессия')}</div>
-            <div className="app-sidebar-links"><span>{ui('Автоматизация')}</span><span>{ui('Плагины')}</span></div>
-            <div className="app-workspace-label">{ui('Рабочие пространства')}</div>
-            <div className="app-project">{ui('Мой проект')}</div>
-            <div className="app-selected">{ui('Командная встреча')}</div>
-          </aside>
-          <div className="app-chat" data-demo-label={ui('Ocean / Пример сценария')}>
-            <div className="app-breadcrumb">{ui('Мой проект')} <span>/</span> {ui('Командная встреча')}</div>
-            <div className="app-message">{ui('Собери из моих заметок план встречи на 30 минут. Выдели решения, которые нужно принять.')}</div>
-            <details className="demo-notes">
-              <summary>{ui('Что было в заметках')}</summary>
-              <p>{ui('Нужно согласовать дату запуска, распределить оставшиеся задачи и решить, кто проверяет результат. Вся команда может выделить полчаса.')}</p>
-            </details>
-            <div className="app-result">
-              <p className="app-tool">
-                <Mark><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></Mark>
-                {ui('Заметки прочитаны · План составлен')}
-              </p>
-              <h3>{ui('План командной встречи')}</h3>
-              <ol className="meeting-plan">
-                <li><span className="meeting-time">{ui('5 мин')}</span><div><strong>{ui('Сверить готовность')}</strong><p>{ui('Что уже сделано и что мешает запуску.')}</p></div></li>
-                <li><span className="meeting-time">{ui('15 мин')}</span><div><strong>{ui('Принять решения')}</strong><p>{ui('Выбрать дату запуска и назначить ответственных.')}</p></div></li>
-                <li><span className="meeting-time">{ui('10 мин')}</span><div><strong>{ui('Зафиксировать следующий шаг')}</strong><p>{ui('Кто проверит результат и когда вернёмся к нему.')}</p></div></li>
-              </ol>
-              <div className="demo-outcome">
-                <span className="feature-index">{ui('НА ВЫХОДЕ')}</span>
-                <p>{ui('Дата запуска, ответственные и список следующих действий.')}</p>
-              </div>
-            </div>
-          </div>
-        </div>
+      <section id="demo" className="demo wrap" aria-label={ui('Пример работы Ocean')}>
+        <ProductGallery
+          language={locale === 'ru' ? 'ru' : 'en'}
+          labels={[ui('Разработка'), ui('Субагенты'), ui('Бизнес'), ui('Дизайн'), ui('Автоматизация')]}
+          descriptions={[
+            ui('Исправление кода и проверка скидок'),
+            ui('Команда и общие задачи'),
+            ui('Сравнение тарифов в чате'),
+            ui('Афиша фестиваля в чате'),
+            ui('Еженедельный отчёт по продажам'),
+          ]}
+          caption={ui('Снимки Ocean с тестовыми данными.')}
+          enlarge={ui('Открыть в полном размере')}
+        />
         <div className="demo-next">
           <p>{ui('Начните со своей задачи. Добавьте файлы или опишите контекст прямо в чате.')}</p>
           <a className="text-link" href={start} data-ym-goal="start_click">{ui('Начать работу с Ocean')} <span aria-hidden="true">→</span></a>
