@@ -1,41 +1,41 @@
 {
-  "checkedAt": "2026-12-12T12:35:42.352Z",
+  "checkedAt": "2026-12-13T00:56:23.132Z",
   "downloads": [
     {
       "platform": "mac",
       "arch": "arm64",
       "format": "DMG",
-      "size": 342703776,
-      "url": "https://github.com/Ryltsevmg/Ocean/releases/download/ocean-v1.1.8/ocean-1.1.8-mac-arm64.dmg",
-      "releaseUrl": "https://github.com/Ryltsevmg/Ocean/releases/tag/ocean-v1.1.8",
-      "publishedAt": "2026-12-12T10:01:36Z"
+      "size": 356196665,
+      "url": "https://github.com/Ryltsevmg/Ocean/releases/download/ocean-v1.3.0/ocean-1.3.0-mac-arm64.dmg",
+      "releaseUrl": "https://github.com/Ryltsevmg/Ocean/releases/tag/ocean-v1.3.0",
+      "publishedAt": "2026-12-12T23:01:46Z"
     },
     {
       "platform": "win",
       "arch": "x64",
       "format": "EXE",
-      "size": 419764835,
-      "url": "https://github.com/Ryltsevmg/Ocean/releases/download/ocean-v1.1.8/ocean-1.1.8-win-x64-unsigned.exe",
-      "releaseUrl": "https://github.com/Ryltsevmg/Ocean/releases/tag/ocean-v1.1.8",
-      "publishedAt": "2026-12-12T10:01:36Z"
+      "size": 500546743,
+      "url": "https://github.com/Ryltsevmg/Ocean/releases/download/ocean-v1.3.0/ocean-1.3.0-win-x64-unsigned.exe",
+      "releaseUrl": "https://github.com/Ryltsevmg/Ocean/releases/tag/ocean-v1.3.0",
+      "publishedAt": "2026-12-12T23:01:46Z"
     },
     {
       "platform": "linux",
       "arch": "x64",
       "format": "TAR.GZ",
-      "size": 502527294,
-      "url": "https://github.com/Ryltsevmg/Ocean/releases/download/ocean-v1.1.8/ocean-1.1.8-linux-x64.tar.gz",
-      "releaseUrl": "https://github.com/Ryltsevmg/Ocean/releases/tag/ocean-v1.1.8",
-      "publishedAt": "2026-12-12T10:01:36Z"
+      "size": 522249108,
+      "url": "https://github.com/Ryltsevmg/Ocean/releases/download/ocean-v1.3.0/ocean-1.3.0-linux-x64.tar.gz",
+      "releaseUrl": "https://github.com/Ryltsevmg/Ocean/releases/tag/ocean-v1.3.0",
+      "publishedAt": "2026-12-12T23:01:46Z"
     },
     {
       "platform": "linux",
       "arch": "arm64",
       "format": "TAR.GZ",
-      "size": 479893670,
-      "url": "https://github.com/Ryltsevmg/Ocean/releases/download/ocean-v1.1.8/ocean-1.1.8-linux-arm64.tar.gz",
-      "releaseUrl": "https://github.com/Ryltsevmg/Ocean/releases/tag/ocean-v1.1.8",
-      "publishedAt": "2026-12-12T10:01:36Z"
+      "size": 502224590,
+      "url": "https://github.com/Ryltsevmg/Ocean/releases/download/ocean-v1.3.0/ocean-1.3.0-linux-arm64.tar.gz",
+      "releaseUrl": "https://github.com/Ryltsevmg/Ocean/releases/tag/ocean-v1.3.0",
+      "publishedAt": "2026-12-12T23:01:46Z"
     }
   ]
 }
